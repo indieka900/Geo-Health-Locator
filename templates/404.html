@@ -1,13 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 error page</title>
-</head>
-<body>
-   <div class="col-12">
-    <img src="{% static '404.jpg' %}" alt="Error image" class="img-fluid">
-   </div> 
-</body>
-</html>
+{% extends 'public/base.html' %}
+{% load static %}
+
+{% block title %}Page not found | Geo Health Locator{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="card error-page">
+      <img class="error-page-art" src="{% static 'images/teal-ocean/geo-health-map-contours.svg' %}" alt="" width="1200" height="600">
+      <div class="error-page-content">
+        <span class="eyebrow">Error 404</span>
+        <h1>We couldn’t find that page</h1>
+        <p>The link may be outdated, or the page may have moved. You can still find participating hospitals and get back to the right care workflow.</p>
+        <div class="form-actions">
+          <a class="btn btn-primary" href="{% url 'mainapp:home' %}">Return home</a>
+          <a class="btn btn-outline" href="{% url 'mainapp:hospital_list' %}">Find a hospital</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

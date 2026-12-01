@@ -1,0 +1,20 @@
+{% extends 'accounts/base.html' %}
+{% block auth_photo %}{% if member %}community-phone{% else %}doctor-blood-pressure{% endif %}{% endblock %}
+{% block auth_title %}Sign in{% endblock %}
+{% block auth_content %}
+<span class="eyebrow">{% if member %}Community member{% else %}Medical personnel{% endif %}</span>
+<h2>Welcome back</h2>
+<p>Sign in to {% if member %}find hospitals and share a health concern{% else %}your hospital clinical workspace{% endif %}.</p>
+<form method="post" action="">
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  {% if not member %}
+    <div class="field field-full"><label for="kmdb_number">KMDB number</label><input class="form-control" type="text" id="kmdb_number" name="kmdb_number" autocomplete="off" required></div>
+  {% endif %}
+  <div class="field field-full"><label for="email">Email address</label><input class="form-control" type="email" id="email" name="email" autocomplete="email" required></div>
+  <div class="field field-full"><label for="password">Password</label><input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</form>
+<div class="auth-switch">Need to verify your account? <a href="{% url 'accounts:resend-activation' %}">Resend activation email</a></div>
+<div class="auth-switch">New to Geo Health? <a href="{% if member %}{% url 'accounts:register-community-member' %}{% else %}{% url 'accounts:register-medical-personell' %}{% endif %}">Create an account</a></div>
+{% endblock %}

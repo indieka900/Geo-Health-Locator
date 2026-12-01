@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib.auth import validators
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.validators import UnicodeUsernameValidator
@@ -28,8 +30,11 @@ class CustomManager(BaseUserManager):
             raise ValueError("User must have a password")
         if not username:
             raise ValueError("User must have a username")
+        normalized_email = email.strip().lower()
+        if not is_active and not others.get('activation_nonce'):
+            others['activation_nonce'] = uuid.uuid4().hex
         user_obj = self.model(
-            email = self.normalize_email(email),
+            email = normalized_email,
             username = username,
             **others
         )
@@ -89,7 +94,7 @@ class User(AbstractBaseUser, TrackingModel):
                             )
     identification = models.IntegerField(_("identification"), null=True)
     email = models.EmailField(_('email'), unique=True, error_messages={
-        'unique': ('A user with email already exists.'),
+        'unique': 'We could not create an account with those details.',
     })
     gender = models.CharField(_("gender"), max_length=10, choices=Gender_choices)
     phone = PhoneNumberField(
@@ -110,34 +115,27 @@ class User(AbstractBaseUser, TrackingModel):
     role = models.CharField(_('Role'), max_length=17, choices=Role_choices, default="Community Member")
 
     is_active = models.BooleanField(_('active'), default=True)
+    activation_nonce = models.CharField(_('activation nonce'), max_length=64, blank=True, null=True)
     is_admin = models.BooleanField(_('admin'), default=False)
     is_staff = models.BooleanField(_("staff"), default=False)
     timestamp = models.DateTimeField(_("timestamp"), auto_now_add=True)
 
     def __str__(self):
         return self.username
-    
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
+
     objects = CustomManager()
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username','identification']
 
     def has_perm(self, perm, obj=None):
-        return True
+        return self.is_active and (self.is_admin or self.is_staff)
     
     def has_module_perms(self, app_label):
-        return True
-    
-    @property
-    def staff(self):
-        return self.staff
-    
-    @property
-    def active(self):
-        return self.active
-
-    @property
-    def admin(self):
-        return self.admin
+        return self.is_active and (self.is_admin or self.is_staff)
 
 
 class Profile(models.Model):
@@ -177,6 +175,8 @@ class Hospital(models.Model):
 class MedicalPersonel(Profile):
     kmdb_number = models.CharField(_("KMDB Number"), max_length=100, blank=False, null=False, unique=True)
     hospital = models.ForeignKey(Hospital, on_delete=models.SET_NULL, blank=True, null=True)
+    is_approved = models.BooleanField(_("approved for clinical access"), default=False)
+
     def __str__(self):
         return self.user.username
     

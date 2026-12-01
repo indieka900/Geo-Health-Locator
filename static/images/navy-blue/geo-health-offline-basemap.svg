@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" preserveAspectRatio="none">
+  <title>Geo Health Locator offline Kenya overview</title>
+  <desc>Illustrated fallback basemap for hospital markers when live map tiles are unavailable. Not for navigation.</desc>
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf2fc"/>
+      <stop offset="1" stop-color="#dcecff"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3f7fc"/>
+    </linearGradient>
+    <pattern id="grid" width="120" height="100" patternUnits="userSpaceOnUse">
+      <path d="M120 0H0V100" fill="none" stroke="#2f6bff" stroke-opacity=".08" stroke-width="2"/>
+    </pattern>
+    <clipPath id="kenya-clip">
+      <path d="M207 56 L234 67 L290 96 L331 154 L372 173 L455 163 L566 173 L676 154 L786 163 L897 173 L1007 163 L1034 192 L1034 231 L1021 308 L1034 404 L1034 490 L1021 548 L993 596 L952 654 L910 712 L869 769 L828 827 L786 885 L731 942 L662 952 L593 923 L538 865 L483 808 L455 750 L428 692 L345 644 L262 596 L179 577 L124 519 L69 452 L69 404 L97 346 L124 288 L152 231 L179 173 L207 115 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="1000" fill="url(#ocean)"/>
+  <rect width="1200" height="1000" fill="url(#grid)"/>
+  <path d="M207 56 L234 67 L290 96 L331 154 L372 173 L455 163 L566 173 L676 154 L786 163 L897 173 L1007 163 L1034 192 L1034 231 L1021 308 L1034 404 L1034 490 L1021 548 L993 596 L952 654 L910 712 L869 769 L828 827 L786 885 L731 942 L662 952 L593 923 L538 865 L483 808 L455 750 L428 692 L345 644 L262 596 L179 577 L124 519 L69 452 L69 404 L97 346 L124 288 L152 231 L179 173 L207 115 Z" fill="url(#land)" stroke="#9fb6d2" stroke-width="5" stroke-linejoin="round"/>
+  <g clip-path="url(#kenya-clip)" fill="none" stroke="#69c5ff" stroke-opacity=".28" stroke-width="3">
+    <path d="M40 220C220 120 350 260 520 180S850 120 1120 240"/>
+    <path d="M20 300C210 200 370 340 550 260S880 200 1140 320"/>
+    <path d="M0 380C200 280 390 420 570 340S900 280 1160 400"/>
+    <path d="M20 470C230 360 400 510 590 430S920 370 1170 490"/>
+    <path d="M60 560C250 450 440 600 630 520S940 460 1180 580"/>
+    <path d="M100 660C280 550 470 700 660 620S960 560 1200 680"/>
+    <path d="M160 760C330 650 520 800 710 720S990 660 1210 780"/>
+  </g>
+  <path d="M0 586C42 560 82 572 112 602C142 632 128 674 86 690C44 706 0 676 0 640Z" fill="#b9dcff" stroke="#8fc4ef" stroke-width="3"/>
+  <path d="M1034 310C1080 330 1110 390 1140 430" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+  <path d="M1038 350C1074 372 1092 408 1112 442" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="Inter, Segoe UI, sans-serif" fill="#5f6f82">
+    <text x="500" y="430" font-size="34" font-weight="800" letter-spacing="10" text-anchor="middle">KENYA</text>
+    <text x="1030" y="745" font-size="22" font-weight="700" letter-spacing="3" text-anchor="end" transform="rotate(-72 1030 745)" fill="#7aa9d2">INDIAN OCEAN</text>
+    <text x="36" y="720" font-size="18" font-weight="700" text-anchor="middle">LAKE VICTORIA</text>
+  </g>
+  <g font-family="Inter, Segoe UI, sans-serif">
+    <circle cx="458" cy="624" r="7" fill="#2f6bff"/>
+    <text x="476" y="630" font-size="19" font-weight="700" fill="#40536b">Nairobi</text>
+    <circle cx="851" cy="888" r="7" fill="#2f6bff"/>
+    <text x="868" y="895" font-size="19" font-weight="700" fill="#40536b">Mombasa</text>
+    <circle cx="703" cy="832" r="13" fill="#ffb547" stroke="#ffffff" stroke-width="5"/>
+    <circle cx="703" cy="832" r="24" fill="none" stroke="#ffb547" stroke-opacity=".45" stroke-width="4"/>
+    <text x="703" y="885" font-size="21" font-weight="800" fill="#0b1f3a" text-anchor="middle">TAITA TAVETA</text>
+  </g>
+  <g transform="translate(28 28)">
+    <rect width="250" height="46" rx="23" fill="#0b1f3a" fill-opacity=".92"/>
+    <circle cx="23" cy="23" r="6" fill="#69c5ff"/>
+    <text x="40" y="30" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Offline overview</text>
+  </g>
+  <text x="1172" y="968" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#5f6f82" text-anchor="end">Illustrated fallback • not for navigation</text>
+</svg>

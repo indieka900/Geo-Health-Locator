@@ -1,0 +1,4 @@
+{% load static %}<picture>
+  <source srcset="{% static 'images/teal-ocean/photos/'|add:name|add:'.webp' %}" type="image/webp">
+  <img src="{% static 'images/teal-ocean/photos/'|add:name|add:'.jpg' %}" width="{{ w|default:1200 }}" height="{{ h|default:900 }}" alt="{{ alt }}" loading="{{ loading|default:'lazy' }}" decoding="async">
+</picture>

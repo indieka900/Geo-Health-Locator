@@ -1,0 +1,10 @@
+{% extends 'accounts/base.html' %}
+{% block auth_title %}Check your email{% endblock %}
+{% block auth_content %}
+<span class="eyebrow">One more step</span>
+<h2>Check your email</h2>
+<p>{% if email %}We have sent an activation link to <strong>{{ email }}</strong>.{% else %}If an inactive account uses that email, we have sent a new activation link.{% endif %} Open it before signing in.</p>
+{% if email_error %}<div class="alert alert-warning">Your account was created, but the activation email could not be sent. Use the resend option below to try again.</div>{% endif %}
+<div class="alert alert-info">{% if medical_account %}After verifying your email, an administrator must approve your clinical access. You will not be able to enter the hospital workspace until approval is recorded.{% else %}If the message does not arrive, check your spam or junk folder. Activation emails can take a few minutes.{% endif %}</div>
+<div class="form-actions"><a class="btn btn-outline" href="{% url 'accounts:resend-activation' %}">Resend activation email</a><a class="btn btn-primary" href="{% if medical_account %}{% url 'accounts:login-medics' %}{% else %}{% url 'accounts:login-member' %}{% endif %}">Continue to login</a></div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'clinical/base.html' %}
+{% block title %}{% if nav == 'ambu' %}Ambulance requests{% else %}Symptom reports{% endif %}{% endblock %}
+{% block page_title %}{% if nav == 'ambu' %}Ambulance requests{% else %}Symptom reports{% endif %}{% endblock %}
+{% block page_subtitle %}Community submissions assigned to your hospital{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="panel-head"><div><h2>{% if nav == 'ambu' %}Ambulance requests{% else %}Reported symptoms{% endif %}</h2><p>{{ diseases|length }} {{ diseases|length|pluralize:'submission,submissions' }}</p></div><a class="btn btn-outline btn-sm" href="{% if nav == 'ambu' %}{% url 'mainapp:diseases' %}{% else %}{% url 'mainapp:ambulances-lists' %}{% endif %}">{% if nav == 'ambu' %}View symptom reports{% else %}View ambulance requests{% endif %}</a></div>
+  <div class="table-wrap">
+    {% if diseases %}
+      <table>
+        <thead>{% if nav == 'ambu' %}<tr><th>Patient</th><th>Age</th><th>Situation</th><th>Pickup coordinates</th><th>Received</th><th>Dispatch</th><th>Status &amp; note to reporter</th></tr>{% else %}<tr><th>Symptoms</th><th>Latitude</th><th>Longitude</th><th>Received</th><th>Status &amp; note to reporter</th></tr>{% endif %}</thead>
+        <tbody>
+          {% for disease in diseases %}
+            <tr>
+              {% if nav == 'ambu' %}<td><strong>{{ disease.full_name }}</strong></td><td>{{ disease.age|default_if_none:'—' }}</td><td>{{ disease.health_situation|default_if_none:'Not provided' }}</td><td>{{ disease.latitude|floatformat:5|default:'—' }}, {{ disease.longitude|floatformat:5|default:'—' }}</td>{% else %}<td>{{ disease.symptoms|default_if_none:'No symptoms provided' }}</td><td>{{ disease.latitude|floatformat:5|default:'—' }}</td><td>{{ disease.longitude|floatformat:5|default:'—' }}</td>{% endif %}
+              <td>{{ disease.reported_at|date:'M j, Y' }}<br><small class="muted">{{ disease.reported_at|time:'H:i' }}</small></td>
+              {% if nav == 'ambu' %}<td>
+                {% if disease.dispatch_status == 'Requested' %}
+                  <form class="status-form" method="post" action="{% url 'mainapp:dispatch_ambulance' disease.pk %}">{% csrf_token %}<label class="sr-only" for="eta-{{ disease.pk }}">ETA in minutes</label><input id="eta-{{ disease.pk }}" type="number" name="eta_minutes" min="1" max="240" value="15" style="width:76px" class="eta-input"><span class="muted" style="font-size:.76rem">min</span><button class="btn btn-primary btn-sm" name="action" value="dispatch" type="submit">Dispatch</button><button class="btn btn-outline btn-sm" name="action" value="cancel" type="submit" formnovalidate>Close</button></form>
+                {% elif disease.dispatch_status == 'Dispatched' %}
+                  <div class="dispatch-live"><span class="live-dot" aria-hidden="true"></span>On the way · ETA {{ disease.eta_minutes }} min<br><small class="muted">since {{ disease.dispatched_at|time:'H:i' }}</small></div>
+                  <form class="status-form" method="post" action="{% url 'mainapp:dispatch_ambulance' disease.pk %}" style="margin-top:6px">{% csrf_token %}<a class="btn btn-primary btn-sm" href="{% url 'mainapp:driver_mode' disease.pk %}">Driver mode</a> <button class="btn btn-outline btn-sm" name="action" value="arrived" type="submit">Mark arrived</button></form>
+                {% else %}<span class="badge {% if disease.dispatch_status == 'Arrived' %}{% else %}badge-red{% endif %}">{{ disease.get_dispatch_status_display }}</span>{% endif %}
+              </td>{% endif %}
+              <td><form class="status-form" method="post" action="{% url 'mainapp:update_report_status' disease.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><label class="sr-only" for="status-{{ disease.pk }}">Status</label><select id="status-{{ disease.pk }}" name="status">{% for value, label in disease.status_choices %}<option value="{{ value }}"{% if disease.status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select><label class="sr-only" for="note-{{ disease.pk }}">Note to reporter</label><input id="note-{{ disease.pk }}" type="text" name="note" maxlength="280" value="{{ disease.status_note }}" placeholder="Optional note to reporter"><button class="btn btn-outline btn-sm" type="submit">Save</button></form></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="table-empty"><strong>No {% if nav == 'ambu' %}ambulance requests{% else %}symptom reports{% endif %} yet</strong><p>New community submissions for your hospital will appear here.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

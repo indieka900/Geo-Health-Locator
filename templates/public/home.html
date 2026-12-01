@@ -1,0 +1,106 @@
+{% extends 'public/base.html' %}
+{% load static %}
+
+{% block title %}Geo Health Locator | Find care in Taita Taveta{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">Community health, connected</span>
+      <h1>Find the right care.<br><span>Share what matters.</span></h1>
+      <p class="hero-lead">Locate participating hospitals in Taita Taveta, report symptoms to a care team, and request an ambulance from one clear place.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="{% url 'mainapp:hospital_list' %}">Find a hospital <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-secondary" href="{% url 'mainapp:how_it_works' %}">See how it works</a>
+      </div>
+      <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>For a life-threatening emergency, contact local emergency services or go to the nearest emergency department. Do not wait for an online response.</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-art-frame">
+        <picture>
+          <source media="(max-width: 600px)" srcset="{% static 'images/teal-ocean/geo-health-hero-map-mobile.webp' %}" type="image/webp">
+          <source media="(max-width: 600px)" srcset="{% static 'images/teal-ocean/geo-health-hero-map-mobile.png' %}">
+          <source srcset="{% static 'images/teal-ocean/geo-health-hero-map-desktop.webp' %}" type="image/webp">
+          <img src="{% static 'images/teal-ocean/geo-health-hero-map-desktop.png' %}" width="1200" height="900" alt="">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Service principles">
+  <div class="container trust-inner">
+    <div class="trust-item"><img src="{% static 'images/teal-ocean/geo-health-icon-role-based-access.svg' %}" width="24" height="24" alt="">Role-based access</div>
+    <div class="trust-item"><img src="{% static 'images/teal-ocean/geo-health-icon-secure-location.svg' %}" width="24" height="24" alt="">Built for Taita Taveta</div>
+    <div class="trust-item"><img src="{% static 'images/teal-ocean/geo-health-icon-hospital.svg' %}" width="24" height="24" alt="">Connected clinical workflow</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Choose your path</span><h2>One platform, two clear journeys</h2><p>Whether you are looking for care or working in a hospital, the next step should be easy to understand.</p></div>
+    <div class="grid-2">
+      <article class="card role-card">
+        <div class="role-photo">{% include 'partials/photo.html' with name='community-phone' alt='Two young people reading health information on a phone' %}</div>
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+        <h3>For community members</h3>
+        <p>Find participating hospitals, share symptoms with a selected facility, or submit an ambulance request with your location.</p>
+        <a class="btn btn-primary" href="{% url 'accounts:register-community-member' %}">Create a community account</a>
+      </article>
+      <article class="card role-card medic">
+        <div class="role-photo">{% include 'partials/photo.html' with name='doctor-blood-pressure' alt='A clinician measuring a patient’s blood pressure' %}</div>
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5V4Z"/></svg></span>
+        <h3>For medical personnel</h3>
+        <p>Review reports assigned to your hospital, register treatment, manage lab requests, record results, and prescribe medication.</p>
+        <a class="btn btn-outline" href="{% url 'accounts:register-medical-personell' %}">Register as medical personnel</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Care close to home</span><h2>Real people, real care, closer than it feels</h2><p>From the family at the roadside to the clinician at the desk, Geo Health helps every step of the journey reach the right place.</p></div>
+    <div class="photo-mosaic">
+      <figure class="photo">{% include 'partials/photo.html' with name='mother-baby' alt='A mother, her daughter and a baby outside a clinic' %}<span class="photo-tag">Families</span><figcaption><strong>For every household</strong>Find the nearest participating hospital in a tap.</figcaption></figure>
+      <figure class="photo">{% include 'partials/photo.html' with name='young-doctor-desk' alt='A young doctor at a consultation desk' %}<span class="photo-tag">Care teams</span><figcaption><strong>Reports reach a real team</strong>Every submission goes to the hospital you choose.</figcaption></figure>
+      <figure class="photo">{% include 'partials/photo.html' with name='ambulance-paramedic' alt='An ambulance with a paramedic at the door' %}<span class="photo-tag is-coral">Ambulance</span><figcaption><strong>Help on the way</strong>Send patient details and pickup location.</figcaption></figure>
+      <figure class="photo wide">{% include 'partials/photo.html' with name='rural-road' w=1600 alt='A long rural road through bushland with livestock crossing' %}<figcaption><strong>Built for long distances</strong>Approximate distance to every facility, even far from town.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-feature">
+  <div class="container feature-split">
+    <img class="supporting-art" src="{% static 'images/teal-ocean/geo-health-community-report.svg' %}" width="800" height="600" loading="lazy" decoding="async" alt="">
+    <div>
+      <div class="section-head"><span class="eyebrow">Hospital-directed reporting</span><h2>Share what matters, with the right care team.</h2><p>Choose a participating hospital, describe the concern, and add location only when it is relevant. Authorized personnel review the report within their hospital workspace.</p></div>
+      <div class="info-list">
+        <div class="info-item"><span class="icon-box"><img src="{% static 'images/teal-ocean/geo-health-icon-symptom-report.svg' %}" width="20" height="20" alt=""></span><div><h3>A clear recipient</h3><p>Every report is linked to the hospital you select.</p></div></div>
+        <div class="info-item"><span class="icon-box"><img src="{% static 'images/teal-ocean/geo-health-icon-role-based-access.svg' %}" width="20" height="20" alt=""></span><div><h3>Authorized clinical review</h3><p>Clinical access requires an approved medical account.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Simple by design</span><h2>From concern to care in three steps</h2></div>
+    <div class="grid-3 steps">
+      <article class="card step"><span class="step-number">01</span><h3>Choose a hospital</h3><p>Browse participating facilities and select the hospital you want to contact.</p></article>
+      <article class="card step"><span class="step-number">02</span><h3>Share the details</h3><p>Describe symptoms or request an ambulance. Add your location when it is safe and relevant.</p></article>
+      <article class="card step"><span class="step-number">03</span><h3>Care team follows up</h3><p>Authorized hospital personnel can review the report and record the next clinical steps.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-panel">
+      <div><span class="eyebrow" style="color:var(--sky)">Ready to get started?</span><h2>Find a participating hospital</h2><p>Explore facilities in the county and choose where you want to share your concern.</p></div>
+      <a class="btn btn-light" href="{% url 'mainapp:hospital_list' %}">Open hospital directory</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

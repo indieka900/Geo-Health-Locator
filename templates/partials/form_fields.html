@@ -1,0 +1,30 @@
+{% if field %}
+  {% if field.is_hidden %}
+    {{ field }}
+  {% else %}
+    <div class="field{% if full_width or field.name == 'symptoms' or field.name == 'health_situation' or field.name == 'prescribe_lab_test' %} field-full{% endif %}" data-field="{{ field.name }}">
+      <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+      {{ field }}
+      {% if field.help_text %}<small id="{{ field.id_for_label }}_help">{{ field.help_text }}</small>{% endif %}
+      {% for error in field.errors %}<p class="field-error" id="{{ field.id_for_label }}_error">{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+{% else %}
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger" role="alert">
+      {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+  {% for field in form %}
+    {% if field.is_hidden %}
+      {{ field }}
+    {% elif field.name != 'password1' and field.name != 'password2' %}
+      <div class="field{% if field.name == 'symptoms' or field.name == 'health_situation' or field.name == 'prescribe_lab_test' %} field-full{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+        {{ field }}
+        {% if field.help_text %}<small id="{{ field.id_for_label }}_help">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<p class="field-error" id="{{ field.id_for_label }}_error">{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+{% endif %}

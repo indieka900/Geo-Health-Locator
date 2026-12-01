@@ -1,12 +1,11 @@
-{% autoescape off %} 
+Welcome to Geo Health Locator,
 
-Welcome To GeoHealthLocator,
+Hi {{ user.username }},
 
-Hi {{user.username}},
-Click on the link below to verify your account,
-http://{{ domain }}{% url 'accounts:activate' uidb64=uid token=token %} 
+Open this link to verify your account:
+{{ protocol }}://{{ domain }}{% url 'accounts:activate' uidb64=uid token=token %}
 
+{% if medical_account %}After email verification, an administrator must approve your clinical access before you can sign in to the hospital workspace.{% endif %}
 This is an automatically generated email. Please do not reply.
-@{{time}} GeoHealthLocator | Voi town
- 
-{% endautoescape %}  
+
+Geo Health Locator | Taita Taveta County

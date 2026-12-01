@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="2" y1="2" x2="126" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#153553"/>
+    </linearGradient>
+  </defs>
+  <title>Geo Health Locator app icon and favicon</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M32 2 L96 2 C112.569 2 126 15.431 126 32 L126 96 C126 112.569 112.569 126 96 126 L32 126 C15.431 126 2 112.569 2 96 L2 32 C2 15.431 15.431 2 32 2 Z" fill="url(#linear-gradient-1)"/>
+    <path d="M17 94 C39 108 70 108 108 77" fill="none" stroke="#69c5ff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <path d="M64 20 C46 20 36 32 36 49 C36 74 64 103 64 103 C64 103 92 74 92 49 C92 32 82 20 64 20 Z" fill="#2f6bff"/>
+    <path d="M52 46 L76 46 M64 34 L64 58" fill="#000000" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="99" cy="28" r="10" fill="#ffb547" stroke="#ffffff" stroke-width="3"/>
+  </g>
+</svg>

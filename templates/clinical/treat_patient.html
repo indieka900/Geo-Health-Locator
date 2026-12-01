@@ -1,0 +1,16 @@
+{% extends 'clinical/base.html' %}
+{% block title %}Register patient{% endblock %}
+{% block page_title %}Register patient{% endblock %}
+{% block page_subtitle %}Create a treatment record for your hospital{% endblock %}
+{% block content %}
+<div class="card form-panel">
+  <div class="panel-head"><div><h2>Patient registration</h2><p>Fields marked * are required. Vitals should use the units shown.</p></div></div>
+  <div class="panel-body">
+    <form method="post" action="">{% csrf_token %}
+      <div class="form-section"><h3>Patient details</h3><p>Use the hospital’s IP/OP number for this visit.</p></div>
+      {% include 'partials/form_fields.html' %}
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Save patient record</button><a class="btn btn-outline" href="{% url 'mainapp:dashboard' %}">Cancel</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

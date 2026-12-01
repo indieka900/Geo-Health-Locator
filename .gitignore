@@ -1,0 +1,14 @@
+.venv
+.vscode
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+db.sqlite3
+db.sqlite3-*
+media/
+staticfiles/
+*.log
+.gstack/
+design-sources/

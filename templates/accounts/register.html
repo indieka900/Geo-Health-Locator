@@ -1,0 +1,81 @@
+{% extends 'accounts/base.html' %}
+{% block auth_photo %}{% if user_type == 'Medical Personel' %}clinician-smile{% else %}mother-baby{% endif %}{% endblock %}
+{% block auth_title %}{% if user_type == 'Medical Personel' %}Medical personnel registration{% else %}Community member registration{% endif %}{% endblock %}
+{% block auth_shell_class %}auth-shell-register{% endblock %}
+{% block auth_card_class %}auth-card-register{% endblock %}
+{% block auth_content %}
+<div class="registration-head">
+  <div>
+    <span class="eyebrow">{% if user_type == 'Medical Personel' %}Medical personnel{% else %}Community member{% endif %}</span>
+    <h2>Create your account</h2>
+    <p class="registration-intro">{% if user_type == 'Medical Personel' %}Register with your KMDB number and assigned hospital.{% else %}Register to find hospitals and share health concerns.{% endif %} Fields marked * are required.</p>
+  </div>
+  <span class="registration-meta">3 short steps</span>
+</div>
+<ol class="form-progress" aria-label="Registration progress">
+  <li class="is-active" data-progress-step aria-current="step"><span class="form-progress-number">1</span><span class="form-progress-label">Personal details</span></li>
+  <li data-progress-step><span class="form-progress-number">2</span><span class="form-progress-label">Contact &amp; location</span></li>
+  <li data-progress-step><span class="form-progress-number">3</span><span class="form-progress-label">{% if user_type == 'Medical Personel' %}Professional &amp; security{% else %}Security{% endif %}</span></li>
+</ol>
+<p class="form-step-status" aria-live="polite">Step <span data-current-step>1</span> of <span data-total-steps>3</span></p>
+<form method="post" action="" data-registration-form>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger" role="alert">
+      {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+  <fieldset class="form-step" data-step-panel>
+    <legend class="form-step-title" tabindex="-1">Personal details</legend>
+    <p class="form-step-description">Tell us who you are and how we should address you.</p>
+    <div class="form-grid">
+      {% include 'partials/form_fields.html' with field=form.username %}
+      {% include 'partials/form_fields.html' with field=form.identification %}
+      {% include 'partials/form_fields.html' with field=form.first_name %}
+      {% include 'partials/form_fields.html' with field=form.middle_name %}
+      {% include 'partials/form_fields.html' with field=form.last_name %}
+      {% include 'partials/form_fields.html' with field=form.gender %}
+    </div>
+    <div class="form-step-actions">
+      <button class="btn btn-primary" type="button" data-step-next hidden>Continue to contact details</button>
+    </div>
+  </fieldset>
+  <fieldset class="form-step" data-step-panel>
+    <legend class="form-step-title" tabindex="-1">Contact &amp; location</legend>
+    <p class="form-step-description">Add your contact details and the area where you live or work.</p>
+    <div class="form-grid">
+      {% include 'partials/form_fields.html' with field=form.phone %}
+      {% include 'partials/form_fields.html' with field=form.email %}
+      {% include 'partials/form_fields.html' with field=form.county %}
+      {% include 'partials/form_fields.html' with field=form.sub_county %}
+      {% include 'partials/form_fields.html' with field=form.ward %}
+      {% include 'partials/form_fields.html' with field=form.location %}
+      {% include 'partials/form_fields.html' with field=form.sub_location %}
+      {% include 'partials/form_fields.html' with field=form.village %}
+    </div>
+    <div class="form-step-actions">
+      <button class="btn btn-outline" type="button" data-step-back hidden>Back</button>
+      <button class="btn btn-primary" type="button" data-step-next hidden>Continue to {% if user_type == 'Medical Personel' %}professional details{% else %}security{% endif %}</button>
+    </div>
+  </fieldset>
+  <fieldset class="form-step" data-step-panel>
+    <legend class="form-step-title" tabindex="-1">{% if user_type == 'Medical Personel' %}Professional &amp; security{% else %}Account security{% endif %}</legend>
+    <p class="form-step-description">{% if user_type == 'Medical Personel' %}Add your professional registration, assigned hospital, and a secure password.{% else %}Choose a unique password that you do not use elsewhere.{% endif %}</p>
+    <div class="form-grid">
+      {% if user_type == 'Medical Personel' %}
+        {% include 'partials/form_fields.html' with field=form.kmdb_number %}
+        {% include 'partials/form_fields.html' with field=form.hospital full_width=True %}
+      {% endif %}
+      {% include 'partials/form_fields.html' with field=form.password1 %}
+      {% include 'partials/form_fields.html' with field=form.password2 %}
+    </div>
+    <div class="form-step-actions">
+      <button class="btn btn-outline" type="button" data-step-back hidden>Back</button>
+    </div>
+  </fieldset>
+  <div class="form-actions registration-submit" data-registration-submit>
+    <button class="btn btn-primary" type="submit">Create account</button>
+    <a class="btn btn-outline" href="{% if user_type == 'Medical Personel' %}{% url 'accounts:login-medics' %}{% else %}{% url 'accounts:login-member' %}{% endif %}">I already have an account</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>Clinical insights</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <line x1="8" y1="56" x2="58" y2="56" fill="none" stroke="#0fa3a8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 34 L18 34 C19.657 34 21 35.343 21 37 L21 49 C21 50.657 19.657 52 18 52 L15 52 C13.343 52 12 50.657 12 49 L12 37 C12 35.343 13.343 34 15 34 Z" fill="#e3f7f4" stroke="#0fa3a8" stroke-width="2.7"/>
+    <path d="M30 24 L33 24 C34.657 24 36 25.343 36 27 L36 49 C36 50.657 34.657 52 33 52 L30 52 C28.343 52 27 50.657 27 49 L27 27 C27 25.343 28.343 24 30 24 Z" fill="#e3f7f4" stroke="#0fa3a8" stroke-width="2.7"/>
+    <path d="M45 14 L48 14 C49.657 14 51 15.343 51 17 L51 49 C51 50.657 49.657 52 48 52 L45 52 C43.343 52 42 50.657 42 49 L42 17 C42 15.343 43.343 14 45 14 Z" fill="#0fa3a8" stroke="#0fa3a8" stroke-width="2.7"/>
+    <polyline points="10,24 22,16 32,20 50,6" fill="none" stroke="#ff808a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="50" cy="6" r="3.5" fill="#ff808a"/>
+  </g>
+</svg>

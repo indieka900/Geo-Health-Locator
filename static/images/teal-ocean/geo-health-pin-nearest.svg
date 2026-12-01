@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="60" viewBox="0 0 48 60">
+  <title>Nearest hospital pin</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <ellipse cx="24" cy="57" rx="11" ry="3.5" fill="#062c30" opacity="0.22"/>
+    <path d="M24 2 C12.4 2 4 10.6 4 21.6 C4 36 24 55 24 55 C24 55 44 36 44 21.6 C44 10.6 35.6 2 24 2 Z" fill="#0b6b6e" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="24" cy="21.5" r="12.5" fill="#0fa3a8"/>
+    <path d="M24 15 L24 28 M17.5 21.5 L30.5 21.5" fill="#000000" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="38" cy="8" r="7" fill="#ff808a" stroke="#ffffff" stroke-width="2.5"/>
+    <polygon points="38,4.6 39.1,6.9 41.6,7.2 39.8,8.9 40.2,11.4 38,10.2 35.8,11.4 36.2,8.9 34.4,7.2 36.9,6.9" fill="#ffffff"/>
+  </g>
+</svg>

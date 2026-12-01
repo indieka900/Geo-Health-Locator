@@ -1,0 +1,30 @@
+{% extends 'clinical/base.html' %}
+{% block title %}{% if doc %}Test results{% else %}Lab requests{% endif %}{% endblock %}
+{% block page_title %}{% if doc %}Test results{% else %}Lab requests{% endif %}{% endblock %}
+{% block page_subtitle %}{% if doc %}Completed laboratory records{% else %}Patients waiting for laboratory results{% endif %}{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="panel-head"><div><h2>{% if doc %}Completed tests{% else %}Pending tests{% endif %}</h2><p>{{ tests|length }} {{ tests|length|pluralize:'record,records' }} for your hospital</p></div><a class="btn btn-outline btn-sm" href="{% if doc %}{% url 'mainapp:tests' %}{% else %}{% url 'mainapp:lists' %}{% endif %}">{% if doc %}View pending{% else %}View completed{% endif %}</a></div>
+  <div class="table-wrap">
+    {% if tests %}
+      <table>
+        <thead><tr><th>Patient</th><th>IP/OP</th><th>Vitals</th><th>Requested test</th><th>Result</th>{% if doc %}<th>Prescription</th>{% endif %}</tr></thead>
+        <tbody>
+          {% for test in tests %}
+            <tr>
+              <td><strong>{{ test.full_name }}</strong><br><small class="muted">{{ test.reported_at|date:'M j, Y' }}</small></td>
+              <td>{{ test.ip_op_number }}</td>
+              <td>BP {{ test.bp_reading }}<br>Temp {{ test.temperature_reading }}°C<br>Glucose {{ test.glucose_level }}</td>
+              <td>{{ test.prescribe_lab_test|default:'Not specified' }}</td>
+              <td>{% if test.lab_test_results %}<span class="badge">Completed</span>{% else %}<a class="btn btn-primary btn-sm" href="{% url 'mainapp:results' test.id %}">Add result</a>{% endif %}</td>
+              {% if doc %}<td>{% if test.drug_prescription %}<span class="badge badge-blue">Prescribed</span>{% else %}<a class="btn btn-outline btn-sm" href="{% url 'mainapp:prescribe' test.id %}">Prescribe</a>{% endif %}</td>{% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="table-empty"><strong>{% if doc %}No completed tests yet{% else %}No pending lab requests{% endif %}</strong><p>{% if doc %}Completed results will appear here.{% else %}Patients with prescribed lab tests will appear here.{% endif %}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

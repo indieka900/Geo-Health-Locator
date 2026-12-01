@@ -1,0 +1,17 @@
+{% load static %}
+<div class="sos-bar" role="region" aria-label="Emergency numbers">
+  <div class="container sos-inner">
+    <img src="{% static 'images/teal-ocean/geo-health-icon-sos.svg' %}" width="24" height="24" alt="">
+    <strong>Emergency?</strong>
+    <span class="sos-text">Call now. Do not wait for an online reply.</span>
+    <div class="sos-numbers">
+      <a href="tel:999" aria-label="Call 999, national emergency"><span class="sos-label">National </span><b>999</b></a>
+      <a href="tel:112" aria-label="Call 112, emergency"><span class="sos-label">Emergency </span><b>112</b></a>
+      <a href="tel:1199" aria-label="Call 1199, Kenya Red Cross"><span class="sos-label">Red Cross </span><b>1199</b></a>
+    </div>
+    <button class="sos-close" type="button" data-sos-close aria-label="Hide emergency bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</div>
+<a class="sos-fab" href="tel:999" data-sos-fab aria-label="Emergency: call 999">SOS</a>

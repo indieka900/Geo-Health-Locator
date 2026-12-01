@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062c30">
+  <link rel="manifest" href="{% url 'mainapp:manifest' %}">
+  <script>(function(){try{var t=localStorage.getItem('gh-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <title>{% block title %}Clinical workspace{% endblock %} | Geo Health</title>
+  <link rel="preload" href="{% static 'fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf' %}" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/geo-health.css' %}">
+</head>
+<body class="clinical-body">
+  <a class="skip-link" href="#clinical-content">Skip to content</a>
+  <div class="clinical-shell">
+    <aside class="clinical-sidebar" id="clinical-navigation" data-clinical-sidebar aria-label="Clinical navigation">
+      <a class="sidebar-brand" href="{% url 'mainapp:dashboard' %}"><img class="sidebar-logo" src="{% static 'images/teal-ocean/geo-health-icon.svg' %}" width="128" height="128" alt=""><span><strong>Geo Health</strong><small>Clinical workspace</small></span></a>
+      <div class="sidebar-user"><span class="avatar" aria-hidden="true">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</span><span><strong>{{ user.get_full_name|default:user.username }}</strong><small>{{ user.medicalpersonel.hospital.hospital_name|default:'Hospital not assigned' }}</small></span></div>
+      <nav class="sidebar-nav">
+        <span class="nav-label">Overview</span>
+        <a href="{% url 'mainapp:dashboard' %}"{% if nav == 'dash' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>Dashboard</a>
+        <a href="{% url 'mainapp:insights' %}"{% if nav == 'insights' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-6"/></svg>Insights</a>
+        <span class="nav-label">Care workflow</span>
+        <a href="{% url 'mainapp:treat_patient' %}"{% if nav == 'treat_p' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5V4Z"/></svg>Register patient</a>
+        <a href="{% url 'mainapp:tests' %}"{% if nav == 'Lab' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg>Lab requests</a>
+        <a href="{% url 'mainapp:lists' %}"{% if nav == 'test' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Test results</a>
+        <a href="{% url 'mainapp:diseases' %}"{% if nav == 'report' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 13h4l2-5 4 10 2-5h4"/></svg>Symptom reports</a>
+        <a href="{% url 'mainapp:ambulances-lists' %}"{% if nav == 'ambu' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h11v11H3V6Zm11 4h4l3 3v4h-7M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7 10h4M9 8v4"/></svg>Ambulance requests</a>
+        <span class="nav-label">Account</span>
+        <a href="{% url 'mainapp:home' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6"/></svg>Public site</a>
+      </nav>
+      <div class="sidebar-bottom"><form class="logout-form" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></svg>Sign out</button></form></div>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-overlay aria-hidden="true"></div>
+    <div class="clinical-main">
+      <header class="clinical-topbar">
+        <div class="row"><button class="btn btn-icon btn-outline menu-toggle" type="button" data-clinical-menu aria-expanded="false" aria-controls="clinical-navigation" aria-label="Open clinical navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><h1>{% block page_title %}Clinical workspace{% endblock %}</h1><p>{% block page_subtitle %}Geo Health Locator{% endblock %}</p></div></div>
+        <div class="topbar-actions">{% include 'partials/theme_toggle.html' %}<span class="hospital-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-6h6v6"/></svg>{{ user.medicalpersonel.hospital.hospital_name|default:'No hospital assigned' }}</span><span class="avatar" title="{{ user.get_full_name|default:user.username }}">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</span></div>
+      </header>
+      {% if messages %}<div class="clinical-content"><div class="messages" role="status" aria-live="polite">{% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}</div></div>{% endif %}
+      <main class="clinical-content" id="clinical-content">{% block content %}{% endblock %}</main>
+    </div>
+  </div>
+  <script src="{% static 'js/geo-health.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

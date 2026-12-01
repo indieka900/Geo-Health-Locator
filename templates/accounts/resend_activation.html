@@ -1,0 +1,13 @@
+{% extends 'accounts/base.html' %}
+{% block auth_title %}Resend activation email{% endblock %}
+{% block auth_content %}
+<span class="eyebrow">Account verification</span>
+<h2>Resend your activation link</h2>
+<p>Enter the email address you used to register. If the account is still inactive, we will send a new verification link.</p>
+<form method="post" action="{% url 'accounts:resend-activation' %}">
+  {% csrf_token %}
+  <div class="field field-full"><label for="resend-email">Email address</label><input class="form-control" type="email" id="resend-email" name="email" autocomplete="email" required></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">Send activation link</button></div>
+</form>
+<div class="auth-switch">Already verified? <a href="{% url 'accounts:login-member' %}">Sign in</a></div>
+{% endblock %}

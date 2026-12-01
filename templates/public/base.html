@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find participating hospitals, share symptoms, and connect with healthcare teams in Taita Taveta County.">
+  <meta name="theme-color" content="#062c30">
+  <link rel="manifest" href="{% url 'mainapp:manifest' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/teal-ocean/geo-health-icon-192.png' %}">
+  <script>(function(){try{var t=localStorage.getItem('gh-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if('IntersectionObserver' in window)document.documentElement.classList.add('motion-ready');if(localStorage.getItem('gh-sos')==='hidden')document.documentElement.classList.add('sos-dismissed');}catch(e){}})();</script>
+  <meta property="og:title" content="Geo Health Locator | Find care in Taita Taveta">
+  <meta property="og:description" content="Find participating hospitals, share symptoms, and connect with healthcare teams in Taita Taveta County.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{% static 'images/teal-ocean/geo-health-og-image.png' %}">
+  <link rel="icon" href="{% static 'images/teal-ocean/geo-health-icon.svg' %}" type="image/svg+xml">
+  <link rel="alternate icon" href="{% static 'images/teal-ocean/geo-health-favicon-32.png' %}">
+  <title>{% block title %}Geo Health Locator{% endblock %}</title>
+  <link rel="preload" href="{% static 'fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf' %}" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/geo-health.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include 'partials/sos_bar.html' %}
+  <header class="public-header">
+    <div class="container public-header-inner">
+      <a class="brand" href="{% url 'mainapp:home' %}" aria-label="Geo Health Locator home">
+        <img class="brand-logo logo-light" src="{% static 'images/teal-ocean/geo-health-logo-primary.svg' %}" width="720" height="200" alt="">
+        <img class="brand-logo logo-dark" src="{% static 'images/teal-ocean/geo-health-logo-reverse.svg' %}" width="720" height="200" alt="">
+      </a>
+      <nav class="public-nav" id="public-navigation" data-public-nav aria-label="Main navigation">
+        <a href="{% url 'mainapp:home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'mainapp:hospital_list' %}"{% if request.resolver_match.url_name == 'hospital_list' %} aria-current="page"{% endif %}>Find a hospital</a>
+        <a href="{% url 'mainapp:how_it_works' %}"{% if request.resolver_match.url_name == 'how_it_works' %} aria-current="page"{% endif %}>How it works</a>
+        <a href="{% url 'mainapp:about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'mainapp:help' %}"{% if request.resolver_match.url_name == 'help' %} aria-current="page"{% endif %}>Help</a>
+        {% if user.is_authenticated and user.role != 'Medical Personel' %}<a href="{% url 'mainapp:my_reports' %}"{% if request.resolver_match.url_name == 'my_reports' %} aria-current="page"{% endif %}>My reports</a>{% endif %}
+        <div class="public-mobile-account">
+          {% if user.is_authenticated %}
+            <a class="btn btn-primary" href="{% if user.role == 'Medical Personel' %}{% url 'mainapp:dashboard' %}{% else %}{% url 'mainapp:hospital_list' %}{% endif %}">{% if user.role == 'Medical Personel' %}Clinical workspace{% else %}Find care{% endif %}</a>
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-outline" type="submit">Sign out</button></form>
+          {% else %}
+            <a class="btn btn-outline" href="{% url 'accounts:login-medics' %}">Medical login</a>
+            <a class="btn btn-primary" href="{% url 'accounts:login-member' %}">Community login</a>
+          {% endif %}
+        </div>
+      </nav>
+      <div class="public-actions">
+        {% if user.is_authenticated %}
+          {% if user.role == 'Medical Personel' %}
+            <a class="btn btn-primary" href="{% url 'mainapp:dashboard' %}">Clinical workspace</a>
+          {% else %}
+            <a class="btn btn-primary" href="{% url 'mainapp:hospital_list' %}">Find care</a>
+          {% endif %}
+        {% else %}
+          <a class="btn btn-outline" href="{% url 'accounts:login-medics' %}">Medical login</a>
+          <a class="btn btn-primary" href="{% url 'accounts:login-member' %}">Community login</a>
+        {% endif %}
+        {% include 'partials/theme_toggle.html' %}
+        <button class="btn btn-icon menu-toggle" type="button" data-public-menu aria-expanded="false" aria-controls="public-navigation" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container messages" role="status" aria-live="polite">
+      {% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="main-content">{% block content %}{% endblock %}</main>
+
+  <footer class="public-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="{% url 'mainapp:home' %}" aria-label="Geo Health Locator home">
+            <img class="brand-logo brand-logo-reverse" src="{% static 'images/teal-ocean/geo-health-logo-reverse.svg' %}" width="720" height="200" alt="">
+          </a>
+          <p>Helping communities find participating hospitals and share health concerns with the right care team.</p>
+        </div>
+        <div><h2 class="footer-title">Explore</h2><div class="footer-links"><a href="{% url 'mainapp:hospital_list' %}">Find a hospital</a><a href="{% url 'mainapp:how_it_works' %}">How it works</a><a href="{% url 'mainapp:about' %}">About the project</a></div></div>
+        <div><h2 class="footer-title">Get started</h2><div class="footer-links"><a href="{% url 'accounts:register-community-member' %}">Community account</a><a href="{% url 'accounts:register-medical-personell' %}">Medical account</a><a href="{% url 'accounts:login-member' %}">Sign in</a></div></div>
+        <div><h2 class="footer-title">Important</h2><div class="footer-links"><a href="{% url 'mainapp:help' %}">Emergency guidance</a><a href="{% url 'mainapp:privacy' %}">Privacy & data</a><a href="{% url 'mainapp:help' %}">Location help</a><button class="install-btn btn btn-secondary btn-sm" type="button" data-install hidden>Install the app</button></div></div>
+      </div>
+      <div class="footer-bottom"><span>© {% now 'Y' %} Geo Health Locator</span><span>This service does not replace emergency medical care.</span></div>
+    </div>
+  </footer>
+  <script src="{% static 'js/geo-health.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

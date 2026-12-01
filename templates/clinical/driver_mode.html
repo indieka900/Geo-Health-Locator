@@ -1,0 +1,49 @@
+{% extends 'clinical/base.html' %}
+{% load static %}
+{% block title %}Driver mode{% endblock %}
+{% block page_title %}Driver mode{% endblock %}
+{% block page_subtitle %}Share the ambulance's live location with {{ item.full_name }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+<section class="driver-shell" data-driver
+         data-location-url="{% url 'mainapp:post_location' item.pk %}"
+         data-route-url="{% url 'mainapp:ambulance_route' item.pk %}">
+  <div class="card driver-map-card">
+    <div id="driver-map" class="driver-map" role="region" aria-label="Route to the pickup point"></div>
+    <div class="mode-chip" data-gps-chip><span class="mode-dot" aria-hidden="true"></span><span data-gps-text>Not sharing yet</span></div>
+  </div>
+  <aside class="card driver-panel">
+    <span class="eyebrow">Ambulance for {{ item.full_name }}</span>
+    <div class="driver-eta">
+      <div><strong data-driver-eta>–</strong><span>min</span></div>
+      <div><strong data-driver-dist>–</strong><span>to pickup</span></div>
+    </div>
+    <p class="muted" style="margin:0">{{ item.health_situation|default:item.symptoms|default:'No details provided.' }}</p>
+
+    <button class="btn btn-nearest driver-share" type="button" data-share aria-pressed="false">
+      <img src="{% static 'images/teal-ocean/geo-health-pin-user.svg' %}" width="22" height="22" alt="">
+      <span data-share-label>Start sharing live location</span>
+    </button>
+    <p class="location-status" data-gps-status role="status" aria-live="polite">Keep this page open while driving. Your location is sent only while sharing is on, and only for this request.</p>
+
+    <a class="btn btn-outline" target="_blank" rel="noopener noreferrer"
+       href="https://www.google.com/maps/dir/?api=1&amp;destination={{ item.latitude }},{{ item.longitude }}&amp;travelmode=driving">
+      Turn-by-turn in Google Maps<span class="sr-only"> (opens a new tab)</span></a>
+    <form method="post" action="{% url 'mainapp:dispatch_ambulance' item.pk %}" data-confirm="Mark this ambulance as arrived at the pickup point?">
+      {% csrf_token %}<button class="btn btn-primary" style="width:100%" name="action" value="arrived" type="submit">Mark arrived</button>
+    </form>
+    <p class="track-disclaimer">Sharing needs location permission and, on a real phone, an HTTPS address. Routes by OSRM. Map © Esri, © OpenStreetMap contributors.</p>
+  </aside>
+</section>
+{{ payload|json_script:'driver-data' }}
+{% endblock %}
+{% block scripts %}
+<script>window.GH_TRACK_ASSETS = {
+  ambulance: "{% static 'images/teal-ocean/geo-health-ambulance-top.svg' %}",
+  pickup: "{% static 'images/teal-ocean/geo-health-pin-pickup.svg' %}",
+  hospital: "{% static 'images/teal-ocean/geo-health-pin-hospital-active.svg' %}"
+};</script>
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'js/map-style.js' %}"></script>
+<script src="{% static 'js/driver-mode.js' %}"></script>
+{% endblock %}

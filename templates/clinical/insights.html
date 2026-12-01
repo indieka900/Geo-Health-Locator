@@ -1,0 +1,90 @@
+{% extends 'clinical/base.html' %}
+{% load static %}
+{% block title %}Insights{% endblock %}
+{% block page_title %}Insights{% endblock %}
+{% block page_subtitle %}What {{ hospital.hospital_name|default:'your hospital' }} is seeing in the last 14 days{% endblock %}
+{% block content %}
+<div class="kpi-grid">
+  <article class="card kpi"><div class="kpi-top"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 13h4l2-5 4 10 2-5h4"/></svg></span></div><div class="kpi-value">{{ period_total }}</div><div class="kpi-label">Submissions, last 14 days</div></article>
+  <article class="card kpi"><div class="kpi-top"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h11v11H3V6Zm11 4h4l3 3v4h-7M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span></div><div class="kpi-value">{{ period_ambulance }}</div><div class="kpi-label">Ambulance requests, last 14 days</div></article>
+  <article class="card kpi"><div class="kpi-top"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span></div><div class="kpi-value">{{ open_reviews }}</div><div class="kpi-label">Awaiting or under review</div></article>
+  <article class="card kpi"><div class="kpi-top"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span></div><div class="kpi-value">{{ treated_pct }}%</div><div class="kpi-label">Registered patients treated</div></article>
+</div>
+
+<div class="insights-grid">
+  <section class="card">
+    <div class="panel-head"><div class="panel-title"><img src="{% static 'images/teal-ocean/geo-health-icon-insights.svg' %}" width="36" height="36" alt=""><div><h2>Submissions per day</h2><p>Symptom reports and ambulance requests sent to your hospital</p></div></div></div>
+    <div class="panel-body">
+      <div class="bar-chart" style="--bars: {{ bar_count }}" role="img" aria-label="Daily submissions for the last 14 days">
+        {% for d in series %}
+          <div class="bar"><span class="seg-symptom" style="height: {{ d.symptom_pct }}%"></span>{% if d.ambulance %}<span class="seg-ambulance" style="height: {{ d.ambulance_pct }}%"></span>{% endif %}<div class="bar-tip">{{ d.day|date:'D j M' }} · {{ d.symptom }} symptom, {{ d.ambulance }} ambulance</div></div>
+        {% endfor %}
+      </div>
+      <div class="bar-axis" style="--bars: {{ bar_count }}" aria-hidden="true">{% for d in series %}<span>{% if forloop.first or forloop.last or forloop.counter == 7 %}{{ d.day|date:'j M' }}{% endif %}</span>{% endfor %}</div>
+      <div class="chart-legend"><span><i style="background:var(--navy-600)"></i>Symptom reports</span><span><i style="background:var(--amber)"></i>Ambulance requests</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="panel-head"><div><h2>Treatment status</h2><p>{{ treated_total }} registered {{ treated_total|pluralize:'patient,patients' }}</p></div></div>
+    <div class="panel-body donut-wrap">
+      <div class="donut" style="background: conic-gradient({{ donut_gradient }})" role="img" aria-label="{{ treated_pct }} percent treated">
+        <div class="donut-center"><strong>{{ treated_pct }}%</strong><small>treated</small></div>
+      </div>
+      <ul class="donut-legend">
+        {% for d in donut %}<li><span><i style="background:{{ d.colour }}"></i>{{ d.label }}</span><strong>{{ d.count }}</strong></li>{% endfor %}
+        <li style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line)"><span>Community reports received</span><strong>{{ review_counts.Received }}</strong></li>
+        <li><span>Under review</span><strong>{{ review_counts.Reviewing }}</strong></li>
+        <li><span>Resolved</span><strong>{{ review_counts.Resolved }}</strong></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="card heatmap-card">
+  <div class="panel-head">
+    <div class="panel-title"><img src="{% static 'images/teal-ocean/geo-health-icon-heatmap.svg' %}" width="36" height="36" alt=""><div><h2>Case density</h2><p>{{ points|length }} {{ points|length|pluralize:'submission,submissions' }} with a shared location (all time)</p></div></div>
+    <div class="heat-legend"><span>Fewer</span><span class="heat-scale" aria-hidden="true"></span><span>More</span></div>
+  </div>
+  <div class="heatmap-map">
+    {% if points or hospital_point %}<div id="heatmap" role="region" aria-label="Map of where submissions came from"></div>{% else %}<div class="map-fallback">The density map appears once community members share a location with their reports.</div>{% endif %}
+  </div>
+</section>
+{{ points|json_script:'heat-points' }}
+{{ hospital_point|json_script:'heat-hospital' }}
+{% endblock %}
+{% block scripts %}
+{% if points or hospital_point %}
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'js/map-style.js' %}"></script>
+<script>
+(() => {
+  const el = document.getElementById('heatmap');
+  if (!window.L || !el) return;
+  const points = JSON.parse(document.getElementById('heat-points').textContent) || [];
+  const hospital = JSON.parse(document.getElementById('heat-hospital').textContent);
+  const map = L.map(el, { scrollWheelZoom: false }).setView([-3.45, 38.6], 9);
+  window.GHMap.tiles(map);
+  // Lightweight density: count neighbours within ~1.5 km and scale colour + radius.
+  const near = (a, b) => Math.abs(a.lat - b.lat) < 0.014 && Math.abs(a.lng - b.lng) < 0.014;
+  const density = points.map(p => points.filter(q => near(p, q)).length);
+  const peak = Math.max(1, ...density);
+  const colour = (t) => t > .75 ? '#e25454' : t > .5 ? '#ff808a' : t > .25 ? '#0fa3a8' : '#2ed4c7';
+  const bounds = [];
+  points.forEach((p, i) => {
+    const t = density[i] / peak;
+    L.circleMarker([p.lat, p.lng], { radius: 12 + t * 22, stroke: false, fillColor: colour(t), fillOpacity: .16 + t * .2, interactive: false }).addTo(map);
+    L.circleMarker([p.lat, p.lng], { radius: 4, weight: 1.5, color: '#fff', fillColor: p.ambulance ? '#e25454' : '#0b6b6e', fillOpacity: 1 }).addTo(map);
+    bounds.push([p.lat, p.lng]);
+  });
+  if (hospital) {
+    const icon = L.icon({ iconUrl: "{% static 'images/teal-ocean/geo-health-pin-hospital-active.svg' %}", iconSize: [36, 45], iconAnchor: [18, 43] });
+    L.marker([hospital.lat, hospital.lng], { icon, title: hospital.name }).addTo(map);
+    bounds.push([hospital.lat, hospital.lng]);
+  }
+  if (bounds.length === 1) map.setView(bounds[0], 12); else if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 });
+  requestAnimationFrame(() => map.invalidateSize());
+})();
+</script>
+{% endif %}
+{% endblock %}

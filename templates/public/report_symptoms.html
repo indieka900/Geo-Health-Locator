@@ -1,0 +1,15 @@
+{% extends 'public/base.html' %}
+{% load static %}
+{% block title %}Report symptoms | Geo Health Locator{% endblock %}
+{% block content %}
+<section class="page-hero with-photo"><div class="container"><div><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'mainapp:home' %}">Home</a><span>/</span><a href="{% url 'mainapp:hospital_list' %}">Find a hospital</a><span>/</span><span>Report symptoms</span></nav><span class="eyebrow">Community report</span><h1>Share symptoms with {{ hospital.hospital_name }}</h1><p>Describe what you are experiencing. An authorized member of the selected hospital team can review your report.</p></div><figure class="photo">{% include 'partials/photo.html' with name='young-doctor-desk' alt='A doctor ready to review a report' loading='eager' %}</figure></div></section>
+<section class="section-sm"><div class="container">
+  <div class="emergency-banner" style="max-width:980px;margin-bottom:22px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>Is this an emergency?</strong><p>Do not use this form for urgent or life-threatening symptoms. Contact local emergency services or go to the nearest emergency department.</p></div></div>
+  <div class="card form-panel"><div class="panel-head"><div><h2>Symptom report</h2><p>Fields marked * are required.</p></div></div><div class="panel-body">
+    <form method="post" action="">{% csrf_token %}{% include 'partials/form_fields.html' %}
+      <div class="form-section"><h3>Add your location</h3><p>Location helps the hospital understand where the concern was reported. It is optional.</p><div class="location-controls"><button class="btn btn-outline" type="button" data-geolocate data-status="#report-location-status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Use my current location</button></div><p class="location-status" id="report-location-status" role="status" aria-live="polite"></p></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Send symptom report</button><a class="btn btn-outline" href="{% url 'mainapp:hospital_list' %}">Choose another hospital</a></div>
+    </form>
+  </div></div>
+</div></section>
+{% endblock %}

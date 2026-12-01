@@ -1,0 +1,27 @@
+{% extends 'clinical/base.html' %}
+{% block title %}{% if action == 'lab' %}Add lab result{% else %}Prescribe medication{% endif %}{% endblock %}
+{% block page_title %}{% if action == 'lab' %}Add lab result{% else %}Prescribe medication{% endif %}{% endblock %}
+{% block page_subtitle %}{{ patient.full_name }} · IP/OP {{ patient.ip_op_number }}{% endblock %}
+{% block content %}
+<div class="detail-grid">
+  <div class="detail-item"><small>Patient</small><strong>{{ patient.full_name }}</strong></div>
+  <div class="detail-item"><small>IP/OP number</small><strong>{{ patient.ip_op_number }}</strong></div>
+  <div class="detail-item"><small>Hospital</small><strong>{{ patient.hospital.hospital_name|default:patient.reported_to }}</strong></div>
+</div>
+<div class="card form-panel">
+  <div class="panel-head"><div><h2>{% if action == 'lab' %}Laboratory result{% else %}Drug prescription{% endif %}</h2><p>This entry is saved to the patient’s clinical record.</p></div></div>
+  <div class="panel-body">
+    {% if action == 'lab' %}
+      <form method="post" action="{% url 'mainapp:results' id=patient.id %}">{% csrf_token %}
+        <div class="field field-full"><label for="results">Lab result</label><textarea class="form-control" id="results" name="results" rows="7" required placeholder="Enter the laboratory result and relevant values">{{ patient.lab_test_results|default:'' }}</textarea></div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Save lab result</button><a class="btn btn-outline" href="{% url 'mainapp:lists' %}">Cancel</a></div>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'mainapp:prescribe' id=patient.id %}">{% csrf_token %}
+        <div class="field field-full"><label for="drugs">Prescription</label><textarea class="form-control" id="drugs" name="drugs" rows="7" required placeholder="Enter medication, dosage, and instructions">{{ patient.drug_prescription|default:'' }}</textarea></div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Save prescription</button><a class="btn btn-outline" href="{% url 'mainapp:lists' %}">Cancel</a></div>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

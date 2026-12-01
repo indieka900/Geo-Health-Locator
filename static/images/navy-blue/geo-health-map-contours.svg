@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <clipPath id="clip-path-1">
+      <path d="M0 0 L28 0 L28 28 L0 28 Z"/>
+    </clipPath>
+    <pattern id="pattern-1" patternUnits="userSpaceOnUse" width="28" height="28" patternTransform="matrix(1 0 0 1 0 0)">
+      <g clip-path="url(#clip-path-1)">
+        <circle cx="2" cy="2" r="1.4" fill="#69c5ff" opacity="0.25"/>
+      </g>
+    </pattern>
+  </defs>
+  <title>Geo Health Locator map contour decoration</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="0" y="0" width="1200" height="600" fill="url(#pattern-1)"/>
+    <g opacity="0.3">
+      <path d="M-80 140 C120 10 260 190 430 80 C600 -30 730 -20 900 100 C1070 220 1130 230 1300 90" fill="none" stroke="#69c5ff" stroke-width="3"/>
+      <path d="M-90 190 C110 60 275 235 450 130 C625 25 745 30 920 150 C1095 270 1150 280 1320 145" fill="none" stroke="#69c5ff" stroke-width="3"/>
+      <path d="M-100 240 C100 115 290 285 470 185 C650 85 765 85 940 205 C1115 325 1170 330 1340 200" fill="none" stroke="#69c5ff" stroke-width="3"/>
+      <path d="M-70 500 C130 360 285 555 470 425 C655 295 760 315 950 440 C1140 565 1185 590 1330 470" fill="none" stroke="#69c5ff" stroke-width="3"/>
+      <path d="M-50 555 C150 420 305 610 495 485 C685 360 785 375 975 500 C1165 625 1205 645 1350 530" fill="none" stroke="#69c5ff" stroke-width="3"/>
+    </g>
+    <path d="M110 320 C260 220 380 360 520 280 C660 200 760 190 910 290" fill="none" stroke="#2f6bff" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 18" opacity="0.55"/>
+    <circle cx="110" cy="320" r="12" fill="#ffb547"/>
+    <circle cx="520" cy="280" r="10" fill="#2f6bff"/>
+    <circle cx="910" cy="290" r="10" fill="#2f6bff"/>
+  </g>
+</svg>

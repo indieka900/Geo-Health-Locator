@@ -1,0 +1,14 @@
+{% extends 'public/base.html' %}
+{% block title %}Privacy and data | Geo Health Locator{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'mainapp:home' %}">Home</a><span>/</span><span>Privacy & data</span></nav><span class="eyebrow">Your information</span><h1>Privacy and health data</h1><p>Understand what the platform collects, who can see it, and how to use location and health-report features carefully.</p></div></section>
+<section class="section"><div class="container prose">
+  <div class="emergency-banner" style="margin-bottom:30px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>Share only what is needed</strong><p>Do not submit another person’s sensitive health information unless you are authorized to do so. This platform is not a substitute for professional medical advice.</p></div></div>
+  <h2>Information you provide</h2><p>Depending on the feature you use, the platform stores account details, the selected hospital, symptoms, patient details, coordinates, laboratory results, and prescriptions.</p>
+  <h2>Who can access clinical records</h2><p>Authorized medical personnel can access records assigned to their hospital. Community members should keep their account credentials private and sign out after using a shared device.</p>
+  <h2>Browser location</h2><p>Location is requested only after you press a location button. Coordinates are added to the form so you can review them before submitting. The hospital directory can calculate approximate distances in your browser without saving that location to your account.</p>
+  <h2>Email activation</h2><p>Registration uses an email activation link. The email address and activation status are used to manage account access.</p>
+  <h2>Data retention and deletion</h2><p>Clinical and report records may need to be retained for care and administration. Contact the relevant hospital or project administrator for questions about a specific record. Do not send medical details through an unsecured support channel.</p>
+  <h2>Security responsibilities</h2><ul><li>Use a unique password and do not share it.</li><li>Check that you selected the intended hospital before submitting.</li><li>Sign out on public or shared devices.</li><li>Report suspected unauthorized access to the hospital or project administrator.</li></ul>
+</div></section>
+{% endblock %}

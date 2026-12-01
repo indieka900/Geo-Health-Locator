@@ -1,0 +1,13 @@
+{% extends 'public/base.html' %}
+{% load static %}
+{% block title %}{% block auth_title %}Account access{% endblock %} | Geo Health{% endblock %}
+{% block content %}
+<section class="auth-shell {% block auth_shell_class %}{% endblock %}">
+  <div class="auth-story has-photo" style="--auth-photo: url('{% static 'images/teal-ocean/photos/' %}{% block auth_photo %}community-phone{% endblock %}.webp')">
+    <a class="brand" href="{% url 'mainapp:home' %}"><img class="brand-logo brand-logo-reverse" src="{% static 'images/teal-ocean/geo-health-logo-reverse.svg' %}" width="720" height="200" alt="Geo Health Locator"></a>
+    <div><span class="eyebrow">Connected care</span><h1>A clearer path to the right hospital.</h1><p>Secure, role-based access helps community reports reach the right clinical team.</p><div class="auth-points"><div class="auth-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg>Choose the hospital that receives your report</div><div class="auth-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg>Share your location only when needed</div><div class="auth-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg>Clinical records stay within the assigned hospital</div></div></div>
+    <div class="auth-logos"><img src="{% static 'TTC.jpeg' %}" alt="Taita Taveta County emblem"><img class="moh" src="{% static 'kenya_moh.png' %}" alt="Ministry of Health"></div>
+  </div>
+  <div class="auth-main"><div class="auth-card {% block auth_card_class %}{% endblock %}">{% block auth_content %}{% endblock %}</div></div>
+</section>
+{% endblock %}

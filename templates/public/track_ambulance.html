@@ -1,0 +1,70 @@
+{% extends 'public/base.html' %}
+{% load static %}
+{% block title %}Track ambulance | Geo Health Locator{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+{% block content %}
+<section class="track-shell" data-tracker data-status-url="{% url 'mainapp:ambulance_status' item.pk %}" data-route-url="{% url 'mainapp:ambulance_route' item.pk %}">
+  <div class="track-map-wrap">
+    <div id="track-map" class="track-map" role="region" aria-label="Map of the ambulance route"></div>
+    <div class="mode-chip" data-mode-chip hidden><span class="mode-dot" aria-hidden="true"></span><span data-mode-text>Estimated</span></div>
+    <img class="track-waiting-art" src="{% static 'images/teal-ocean/geo-health-tracking-hero.svg' %}" width="800" height="400" alt="" data-map-fallback hidden>
+    <button class="btn btn-icon track-recenter" type="button" data-recenter aria-label="Recenter map" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+    </button>
+  </div>
+
+  <aside class="track-panel card" aria-labelledby="track-title">
+    <div class="track-grabber" aria-hidden="true"></div>
+    <span class="eyebrow">Ambulance request · {{ item.reported_to_hospital.hospital_name|default:item.reported_to }}</span>
+
+    <div class="track-eta" data-state="{{ item.dispatch_status|lower }}">
+      <div class="eta-main">
+        <h1 id="track-title" class="eta-headline" data-headline>{{ item.get_dispatch_status_display }}</h1>
+        <p class="eta-sub" data-sub>We'll update this page automatically.</p>
+        <p class="eta-distance" data-distance hidden></p>
+      </div>
+      <div class="eta-badge" data-eta-badge hidden><strong data-eta-minutes>–</strong><span>min</span></div>
+    </div>
+
+    <div class="eta-progress" role="progressbar" aria-label="Estimated journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress hidden>
+      <span data-progress-bar></span>
+    </div>
+
+    <ol class="track-steps" aria-label="Request progress">
+      <li data-step="requested"><span class="dot" aria-hidden="true"></span><div><strong>Request received</strong><small data-time="requested">{{ item.reported_at|time:'H:i' }}</small></div></li>
+      <li data-step="dispatched"><span class="dot" aria-hidden="true"></span><div><strong>Ambulance dispatched</strong><small data-time="dispatched">Waiting for the hospital</small></div></li>
+      <li data-step="nearby"><span class="dot" aria-hidden="true"></span><div><strong>Almost there</strong><small data-time="nearby">Under 2 minutes away</small></div></li>
+      <li data-step="arrived"><span class="dot" aria-hidden="true"></span><div><strong>Arrived</strong><small data-time="arrived">At the pickup point</small></div></li>
+    </ol>
+
+    <div class="track-arrived" data-arrived hidden>
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+      <p><strong>The ambulance has arrived.</strong> Please follow the crew's instructions.</p>
+    </div>
+
+    <dl class="track-details">
+      <div><dt>Patient</dt><dd>{{ item.full_name }}</dd></div>
+      <div><dt>Pickup</dt><dd>{% if item.latitude is not None %}{{ item.latitude|floatformat:4 }}, {{ item.longitude|floatformat:4 }}{% else %}Not shared{% endif %}</dd></div>
+      <div class="track-note" data-note-wrap {% if not item.status_note %}hidden{% endif %}><dt>Note from the hospital</dt><dd data-note>{{ item.status_note }}</dd></div>
+    </dl>
+
+    <div class="track-emergency">
+      <img src="{% static 'images/teal-ocean/geo-health-icon-sos.svg' %}" width="28" height="28" alt="">
+      <p>Condition getting worse? Don't wait. <a href="tel:999">Call 999</a> or <a href="tel:112">112</a>.</p>
+    </div>
+    <p class="track-disclaimer"><strong>Live GPS</strong> comes from the ambulance crew's phone. When it isn't available, the position is <strong>estimated</strong> from the hospital's ETA along the road route. Routes: OSRM. Map © Esri, © OpenStreetMap contributors.</p>
+    <a class="btn btn-outline btn-sm" href="{% url 'mainapp:my_reports' %}">Back to my reports</a>
+  </aside>
+</section>
+{{ payload|json_script:'track-data' }}
+{% endblock %}
+{% block scripts %}
+<script>window.GH_TRACK_ASSETS = {
+  ambulance: "{% static 'images/teal-ocean/geo-health-ambulance-top.svg' %}",
+  hospital: "{% static 'images/teal-ocean/geo-health-pin-hospital-active.svg' %}",
+  pickup: "{% static 'images/teal-ocean/geo-health-pin-pickup.svg' %}"
+};</script>
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'js/map-style.js' %}"></script>
+<script src="{% static 'js/ambulance-tracker.js' %}"></script>
+{% endblock %}

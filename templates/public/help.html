@@ -1,0 +1,18 @@
+{% extends 'public/base.html' %}
+{% block title %}Help and emergency guidance | Geo Health Locator{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'mainapp:home' %}">Home</a><span>/</span><span>Help</span></nav><span class="eyebrow">Help & safety</span><h1>Use the platform safely</h1><p>Find quick answers about accounts, hospital reports, ambulance requests, and browser location.</p></div></section>
+<section class="section"><div class="container grid-2">
+  <div class="prose">
+    <div class="emergency-banner" style="margin-bottom:26px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>Need urgent medical help?</strong><p>Contact local emergency services or go to the nearest emergency department. Do not wait for an online report or ambulance request to be reviewed.</p></div></div>
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Why do I need to activate my account?</summary><p>Activation confirms access to the email address registered with your account. Open the activation link sent during registration, then sign in.</p></details>
+    <details class="faq"><summary>Which hospital receives my report?</summary><p>The hospital you select in the directory receives the report. Check the hospital name before you submit.</p></details>
+    <details class="faq"><summary>Does an ambulance request confirm dispatch?</summary><p>No. The form sends a request to the selected hospital. It is not a live dispatch or tracking service.</p></details>
+    <details class="faq"><summary>Why is my location not added?</summary><p>Your browser may block location access, or the device may not have location enabled. Check the browser permission and try again. Coordinates are optional for symptom reports.</p></details>
+    <details class="faq"><summary>What if I chose the wrong hospital?</summary><p>Do not submit duplicate reports. Contact the relevant hospital or project administrator for guidance and use the correct hospital for future submissions.</p></details>
+    <details class="faq"><summary>I am medical personnel and cannot see a record</summary><p>Clinical records are scoped to your assigned hospital. Check that your account has the correct hospital assignment. Records from another hospital are not available in your workspace.</p></details>
+  </div>
+  <div class="stack"><div class="card card-pad"><span class="eyebrow">Community members</span><h2>Before you submit</h2><div class="info-list"><div class="info-item"><span class="icon-box">1</span><div><h3>Confirm the hospital</h3><p>Use the facility you intend to contact.</p></div></div><div class="info-item"><span class="icon-box">2</span><div><h3>Describe the concern clearly</h3><p>Include relevant symptoms and timing.</p></div></div><div class="info-item"><span class="icon-box">3</span><div><h3>Review location coordinates</h3><p>Only add a location that is accurate and appropriate.</p></div></div></div><a class="btn btn-primary" href="{% url 'mainapp:hospital_list' %}">Find a hospital</a></div><div class="card card-pad"><span class="eyebrow">Medical personnel</span><h2>Account support</h2><p>If your hospital assignment or KMDB details are incorrect, contact your project administrator. Do not share your password or another person’s clinical record.</p><a class="btn btn-outline" href="{% url 'accounts:login-medics' %}">Medical sign in</a></div></div>
+</div></section>
+{% endblock %}

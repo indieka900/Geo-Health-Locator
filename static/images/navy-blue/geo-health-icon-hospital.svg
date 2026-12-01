@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>Hospital</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <polyline points="9,58 9,23 32,10 55,23 55,58" fill="none" stroke="#2f6bff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 58 L59 58 M18 58 L18 42 L46 42 L46 58" fill="none" stroke="#2f6bff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 26 L38 26 M32 20 L32 32" fill="none" stroke="#2f6bff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 33 L18 33 M46 33 L50 33" fill="none" stroke="#2f6bff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="51" cy="13" r="5" fill="#ffb547"/>
+  </g>
+</svg>

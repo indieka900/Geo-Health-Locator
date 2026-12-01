@@ -1,0 +1,15 @@
+{% extends 'public/base.html' %}
+{% load static %}
+{% block title %}Request an ambulance | Geo Health Locator{% endblock %}
+{% block content %}
+<section class="page-hero with-photo"><div class="container"><div><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'mainapp:home' %}">Home</a><span>/</span><a href="{% url 'mainapp:hospital_list' %}">Find a hospital</a><span>/</span><span>Request ambulance</span></nav><span class="eyebrow">Ambulance request</span><h1>Request support from {{ hospital.hospital_name }}</h1><p>Send the patient details and location to the selected hospital. A request is not confirmation that an ambulance has been dispatched.</p></div><figure class="photo">{% include 'partials/photo.html' with name='ambulance-paramedic' alt='An ambulance with a paramedic at the door' loading='eager' %}</figure></div></section>
+<section class="section-sm"><div class="container">
+  <div class="emergency-banner" style="max-width:980px;margin-bottom:22px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>For immediate danger, call for emergency help now</strong><p>Do not wait for this request to be reviewed. Contact local emergency services or the nearest emergency department directly.</p></div></div>
+  <div class="card form-panel"><div class="panel-head"><div><h2>Patient and location details</h2><p>Fields marked * are required.</p></div></div><div class="panel-body">
+    <form method="post" action="">{% csrf_token %}{% include 'partials/form_fields.html' %}
+      <div class="form-section"><h3>Pickup location</h3><p>Use your current location only if it is the patient’s pickup location. You can review both coordinates before sending.</p><div class="location-controls"><button class="btn btn-outline" type="button" data-geolocate data-status="#ambulance-location-status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Use my current location</button></div><p class="location-status" id="ambulance-location-status" role="status" aria-live="polite"></p></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Send ambulance request</button><a class="btn btn-outline" href="{% url 'mainapp:hospital_list' %}">Choose another hospital</a></div>
+    </form>
+  </div></div>
+</div></section>
+{% endblock %}

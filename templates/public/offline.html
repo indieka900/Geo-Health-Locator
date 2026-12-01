@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062c30">
+  <title>Offline | Geo Health Locator</title>
+  <link rel="stylesheet" href="{% static 'css/geo-health.css' %}">
+</head>
+<body>
+  <main class="offline-page">
+    <div class="text-center">
+      <img src="{% static 'images/teal-ocean/geo-health-offline.svg' %}" width="800" height="600" alt="You are offline. For emergencies call 999 or 112.">
+      <div class="sos-numbers" style="justify-content:center;margin:22px 0 0">
+        <a href="tel:999">National <b>999</b></a>
+        <a href="tel:112">Emergency <b>112</b></a>
+        <a href="tel:1199">Red Cross <b>1199</b></a>
+      </div>
+      <button class="btn btn-light" type="button" onclick="location.reload()">Try again</button>
+    </div>
+  </main>
+</body>
+</html>

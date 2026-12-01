@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+  <title>Your location</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <circle cx="24" cy="24" r="22" fill="#2ed4c7" opacity="0.18"/>
+    <circle cx="24" cy="24" r="14" fill="#2ed4c7" opacity="0.32"/>
+    <circle cx="24" cy="24" r="8.5" fill="#ff808a" stroke="#ffffff" stroke-width="3.5"/>
+  </g>
+</svg>

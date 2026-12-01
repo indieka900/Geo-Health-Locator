@@ -1,0 +1,68 @@
+{% extends 'public/base.html' %}
+{% load static %}
+{% block title %}My reports | Geo Health Locator{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{% url 'mainapp:home' %}">Home</a><span>/</span><span>My reports</span></nav>
+    <span class="eyebrow">Report tracker</span>
+    <h1>Follow what you've shared</h1>
+    <p>Every symptom report and ambulance request you've sent, and where each one is with the hospital care team.</p>
+  </div>
+</section>
+<section class="section-sm">
+  <div class="container">
+    <div class="tracker-summary">
+      <div class="card tracker-stat"><img src="{% static 'images/teal-ocean/geo-health-icon-report-tracker.svg' %}" width="40" height="40" alt=""><div><strong>{{ total }}</strong><span>Total submissions</span></div></div>
+      <div class="card tracker-stat"><img src="{% static 'images/teal-ocean/geo-health-icon-care-team.svg' %}" width="40" height="40" alt=""><div><strong>{{ open_count }}</strong><span>Still with a care team</span></div></div>
+      <div class="card tracker-stat"><img src="{% static 'images/teal-ocean/geo-health-icon-ambulance-request.svg' %}" width="40" height="40" alt=""><div><strong>{{ ambulance_count }}</strong><span>Ambulance requests</span></div></div>
+    </div>
+
+    {% if total %}
+    <form class="chip-row tracker-filters" method="get" aria-label="Filter reports">
+      <span class="chip-label">Show</span>
+      <button class="chip" name="type" value="" aria-pressed="{% if not kind %}true{% else %}false{% endif %}">All</button>
+      <button class="chip" name="type" value="symptom" aria-pressed="{% if kind == 'symptom' %}true{% else %}false{% endif %}">Symptom reports</button>
+      <button class="chip" name="type" value="ambulance" aria-pressed="{% if kind == 'ambulance' %}true{% else %}false{% endif %}">Ambulance</button>
+      {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+    </form>
+    <form class="chip-row tracker-filters" method="get" aria-label="Filter by status">
+      <span class="chip-label">Status</span>
+      {% if kind %}<input type="hidden" name="type" value="{{ kind }}">{% endif %}
+      <button class="chip" name="status" value="" aria-pressed="{% if not status %}true{% else %}false{% endif %}">Any</button>
+      {% for value, label in status_choices %}<button class="chip" name="status" value="{{ value }}" aria-pressed="{% if status == value %}true{% else %}false{% endif %}">{{ label }}</button>{% endfor %}
+    </form>
+    {% endif %}
+
+    <div class="report-list">
+      {% for report in reports %}
+        <article class="card report-card">
+          <span class="icon-box{% if report.is_ambulance %} is-ambulance{% endif %}" aria-hidden="true">
+            <img src="{% static report.is_ambulance|yesno:'images/teal-ocean/geo-health-icon-ambulance-request.svg,images/teal-ocean/geo-health-icon-symptom-report.svg' %}" width="30" height="30" alt="">
+          </span>
+          <div>
+            <div class="report-head">
+              <h3>{% if report.is_ambulance %}Ambulance request{% else %}Symptom report{% endif %} · {{ report.reported_to_hospital.hospital_name|default:report.reported_to|default:'Hospital' }}</h3>
+              <span class="badge {% if report.status == 'Resolved' %}{% elif report.status == 'Reviewing' %}badge-amber{% else %}badge-blue{% endif %}">{{ report.get_status_display }}</span>
+            </div>
+            <p class="report-meta">Sent {{ report.reported_at|date:'D j M Y, H:i' }}{% if report.latitude is not None %} · location shared{% endif %}</p>
+            <p class="report-body">{% if report.is_ambulance %}{{ report.patient.full_name }}{% if report.patient.health_situation %} — {{ report.patient.health_situation|truncatechars:180 }}{% endif %}{% else %}{{ report.symptoms|default:'No symptom description provided.'|truncatechars:220 }}{% endif %}</p>
+            {% if report.is_ambulance %}<p><a class="btn btn-sm {% if report.patient.dispatch_status == 'Dispatched' %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'mainapp:track_ambulance' report.pk %}">{% if report.patient.dispatch_status == 'Dispatched' %}<span class="live-dot" aria-hidden="true"></span>Track ambulance live · ETA {{ report.patient.eta_minutes }} min{% else %}View request tracker{% endif %}</a></p>{% endif %}
+            {% if report.status_note %}<p class="report-note"><b>Note from the care team</b>{{ report.status_note }}</p>{% endif %}
+            <ol class="timeline" aria-label="Progress">
+              <li class="done{% if report.status == 'Received' %} current{% endif %}">Received<small>{{ report.reported_at|date:'j M' }}</small></li>
+              <li class="{% if report.status != 'Received' %}done{% endif %}{% if report.status == 'Reviewing' %} current{% endif %}">Under review{% if report.status == 'Reviewing' and report.status_updated_at %}<small>{{ report.status_updated_at|date:'j M' }}</small>{% endif %}</li>
+              <li class="{% if report.status == 'Resolved' %}done current{% endif %}">Resolved{% if report.status == 'Resolved' and report.status_updated_at %}<small>{{ report.status_updated_at|date:'j M' }}</small>{% endif %}</li>
+            </ol>
+          </div>
+        </article>
+      {% empty %}
+        <div class="card empty-state">
+          <img class="empty-art" src="{% static 'images/teal-ocean/geo-health-empty-reports.svg' %}" width="800" height="600" alt="">
+          {% if total %}<h3>No reports match this filter</h3><p><a href="{% url 'mainapp:my_reports' %}">Clear filters</a></p>{% else %}<p>When you share symptoms or request an ambulance, you can follow it here.</p><a class="btn btn-primary" href="{% url 'mainapp:hospital_list' %}">Find a hospital</a>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

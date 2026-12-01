@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from django.contrib.auth.models import Group
-from geo_health_app.models import (Disease, Patient, TreatPatient)
+from geo_health_app.models import (AmbulanceLocation, Disease, Patient, TreatPatient)
 
 
 @admin.register(Disease)
@@ -23,3 +23,9 @@ class TreatPatientAdmin(admin.ModelAdmin):
                     "bp_reading", "glucose_level", "weight_reading",
                     "temperature_reading", "symptoms", "prescribe_lab_test", 
                     "lab_test_results", "drug_prescription", "treatment_status")
+
+@admin.register(AmbulanceLocation)
+class AmbulanceLocationAdmin(admin.ModelAdmin):
+    list_display = ('request', 'latitude', 'longitude', 'accuracy_m', 'speed_mps', 'recorded_at', 'shared_by')
+    list_filter = ('recorded_at',)
+    raw_id_fields = ('request', 'shared_by')

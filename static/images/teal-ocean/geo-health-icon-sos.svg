@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>Emergency SOS</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M14 46 L14 34 C14 24 22 16 32 16 C42 16 50 24 50 34 L50 46" fill="none" stroke="#e25454" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 46 L52 46 C53.657 46 55 47.343 55 49 L55 52 C55 53.657 53.657 55 52 55 L12 55 C10.343 55 9 53.657 9 52 L9 49 C9 47.343 10.343 46 12 46 Z" fill="#ffe5de" stroke="#e25454" stroke-width="2.7"/>
+    <path d="M32 26 L32 38 M26 32 L38 32" fill="none" stroke="#e25454" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 4 L32 9 M12 11 L15.5 14.5 M52 11 L48.5 14.5 M4 30 L8 30 M56 30 L60 30" fill="#000000" stroke="#ff808a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
