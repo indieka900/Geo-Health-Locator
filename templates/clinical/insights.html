@@ -56,7 +56,7 @@
 {% if points or hospital_point %}
 <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
-<script src="{% static 'js/map-style.js' %}"></script>
+<script src="{% static 'js/map-style.js' %}?v={{ ASSET_V }}"></script>
 <script>
 (() => {
   const el = document.getElementById('heatmap');

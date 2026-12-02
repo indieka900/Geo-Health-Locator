@@ -282,6 +282,20 @@ class AccountWorkflowTests(TestCase):
         )
         self.assertNotIn('_auth_user_id', self.client.session)
 
+    def test_demo_accounts_panel_only_in_debug(self):
+        from django.test import override_settings as _override
+        demo = User.objects.create_user(email='demo.member@demo.geohealth.test', username='demo.member',
+                                        password='x-Strong-pass-1', role='Community Member', first_name='Mary')
+        CommunityMember.objects.create(user=demo)
+        with _override(DEBUG=True):
+            page = self.client.get(reverse('accounts:login-member'))
+        self.assertContains(page, 'Demo accounts')
+        self.assertContains(page, 'demo.member@demo.geohealth.test')
+        with _override(DEBUG=False):
+            page = self.client.get(reverse('accounts:login-member'))
+        self.assertNotContains(page, 'Demo accounts')
+        self.assertNotContains(page, 'GeoHealthDemo')
+
     def test_login_page_preserves_next_in_hidden_field(self):
         target = reverse('mainapp:hospital_list')
         response = self.client.get(

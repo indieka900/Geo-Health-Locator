@@ -15,6 +15,36 @@
   <div class="field field-full"><label for="password">Password</label><input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required></div>
   <div class="form-actions"><button class="btn btn-primary" type="submit">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </form>
+{% if demo_accounts %}
+<section class="demo-accounts" aria-labelledby="demo-accounts-title">
+  <div class="demo-accounts-head">
+    <h3 id="demo-accounts-title">Demo accounts</h3>
+    <span class="demo-badge">Development only</span>
+  </div>
+  <p class="demo-hint">Click an account to sign in instantly.</p>
+  <ul>
+    {% for account in demo_accounts %}
+      <li>
+        <button type="button" class="demo-account{% if account.pending %} is-pending{% endif %}" data-demo-fill
+                data-email="{{ account.email }}" data-password="{{ account.password }}"{% if account.kmdb %} data-kmdb="{{ account.kmdb }}"{% endif %}
+                title="{{ account.email }}">
+          <span class="avatar" aria-hidden="true">{{ account.name|slice:':1' }}</span>
+          <span class="demo-account-text">
+            <span class="demo-account-name"><strong>{{ account.name }}</strong>{% if account.kmdb %}<span class="demo-chip">{{ account.kmdb }}</span>{% endif %}</span>
+            <small>{{ account.note|default:account.email }}</small>
+            <span class="sr-only">{{ account.email }}</span>
+          </span>
+          <span class="demo-use"><span data-demo-label>{% if account.pending %}Try it{% else %}Sign in{% endif %}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="demo-switch">
+    {% if member %}Testing the clinic? <a href="{% url 'accounts:login-medics' %}">Medical demo accounts</a>{% else %}Testing as a patient? <a href="{% url 'accounts:login-member' %}">Community demo accounts</a>{% endif %}
+    <span aria-hidden="true">&middot;</span> Admin: <a href="/admin/">/admin/</a>
+  </p>
+</section>
+{% endif %}
 <div class="auth-switch">Need to verify your account? <a href="{% url 'accounts:resend-activation' %}">Resend activation email</a></div>
 <div class="auth-switch">New to Geo Health? <a href="{% if member %}{% url 'accounts:register-community-member' %}{% else %}{% url 'accounts:register-medical-personell' %}{% endif %}">Create an account</a></div>
 {% endblock %}

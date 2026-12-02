@@ -65,6 +65,6 @@
   pickup: "{% static 'images/teal-ocean/geo-health-pin-pickup.svg' %}"
 };</script>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
-<script src="{% static 'js/map-style.js' %}"></script>
-<script src="{% static 'js/ambulance-tracker.js' %}"></script>
+<script src="{% static 'js/map-style.js' %}?v={{ ASSET_V }}"></script>
+<script src="{% static 'js/ambulance-tracker.js' %}?v={{ ASSET_V }}"></script>
 {% endblock %}

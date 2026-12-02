@@ -24,7 +24,7 @@ from geo_health_app.routing import road_route
 
 
 def home(request):
-    return render(request, 'public/home.html')
+    return render(request, 'public/home.html', {'hospital_count': Hospital.objects.count()})
 
 
 @community_member_required

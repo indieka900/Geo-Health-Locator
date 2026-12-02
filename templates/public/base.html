@@ -17,7 +17,7 @@
   <link rel="alternate icon" href="{% static 'images/teal-ocean/geo-health-favicon-32.png' %}">
   <title>{% block title %}Geo Health Locator{% endblock %}</title>
   <link rel="preload" href="{% static 'fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf' %}" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/geo-health.css' %}">
+  <link rel="stylesheet" href="{% static 'css/geo-health.css' %}?v={{ ASSET_V }}">
   {% block head %}{% endblock %}
 </head>
 <body>
@@ -41,8 +41,8 @@
             <a class="btn btn-primary" href="{% if user.role == 'Medical Personel' %}{% url 'mainapp:dashboard' %}{% else %}{% url 'mainapp:hospital_list' %}{% endif %}">{% if user.role == 'Medical Personel' %}Clinical workspace{% else %}Find care{% endif %}</a>
             <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-outline" type="submit">Sign out</button></form>
           {% else %}
-            <a class="btn btn-outline" href="{% url 'accounts:login-medics' %}">Medical login</a>
-            <a class="btn btn-primary" href="{% url 'accounts:login-member' %}">Community login</a>
+            <a class="btn btn-outline" href="{% url 'accounts:login-medics' %}">Staff sign in</a>
+            <a class="btn btn-primary" href="{% url 'accounts:login-member' %}">Sign in</a>
           {% endif %}
         </div>
       </nav>
@@ -54,8 +54,8 @@
             <a class="btn btn-primary" href="{% url 'mainapp:hospital_list' %}">Find care</a>
           {% endif %}
         {% else %}
-          <a class="btn btn-outline" href="{% url 'accounts:login-medics' %}">Medical login</a>
-          <a class="btn btn-primary" href="{% url 'accounts:login-member' %}">Community login</a>
+          <a class="nav-text-link" href="{% url 'accounts:login-medics' %}">Staff sign in</a>
+          <a class="btn btn-primary" href="{% url 'accounts:login-member' %}">Sign in</a>
         {% endif %}
         {% include 'partials/theme_toggle.html' %}
         <button class="btn btn-icon menu-toggle" type="button" data-public-menu aria-expanded="false" aria-controls="public-navigation" aria-label="Open navigation">
@@ -89,7 +89,7 @@
       <div class="footer-bottom"><span>© {% now 'Y' %} Geo Health Locator</span><span>This service does not replace emergency medical care.</span></div>
     </div>
   </footer>
-  <script src="{% static 'js/geo-health.js' %}" defer></script>
+  <script src="{% static 'js/geo-health.js' %}?v={{ ASSET_V }}" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

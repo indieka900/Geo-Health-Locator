@@ -6,100 +6,153 @@
 {% block content %}
 <section class="hero">
   <div class="container hero-inner">
-    <div>
-      <span class="eyebrow">Community health, connected</span>
-      <h1>Find the right care.<br><span>Share what matters.</span></h1>
-      <p class="hero-lead">Locate participating hospitals in Taita Taveta, report symptoms to a care team, and request an ambulance from one clear place.</p>
+    <div class="hero-copy">
+      <h1>Find care in Taita Taveta and see help on the way</h1>
+      <p class="hero-lead">Locate a participating hospital, send your symptoms to its care team, or request an ambulance and follow it by road.</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="{% url 'mainapp:hospital_list' %}">Find a hospital <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-secondary" href="{% url 'mainapp:how_it_works' %}">See how it works</a>
+        <a class="btn btn-light" href="{% url 'mainapp:hospital_list' %}">Find a hospital <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="{% url 'mainapp:how_it_works' %}">How it works</a>
       </div>
-      <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>For a life-threatening emergency, contact local emergency services or go to the nearest emergency department. Do not wait for an online response.</span></div>
+      <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>In a life-threatening emergency call 999 or 112, or go to the nearest emergency department. Don't wait for an online reply.</span></p>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-art-frame">
-        <picture>
-          <source media="(max-width: 600px)" srcset="{% static 'images/teal-ocean/geo-health-hero-map-mobile.webp' %}" type="image/webp">
-          <source media="(max-width: 600px)" srcset="{% static 'images/teal-ocean/geo-health-hero-map-mobile.png' %}">
-          <source srcset="{% static 'images/teal-ocean/geo-health-hero-map-desktop.webp' %}" type="image/webp">
-          <img src="{% static 'images/teal-ocean/geo-health-hero-map-desktop.png' %}" width="1200" height="900" alt="">
-        </picture>
+
+    <figure class="hero-preview" aria-label="Preview of the live ambulance tracker">
+      <div class="preview-map" aria-hidden="true">
+        <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="#0b6b6e" stroke-opacity=".07" stroke-width="1.5">
+            <path d="M-20 92c120-60 240 40 360-10s220-70 320 10"/><path d="M-20 140c120-60 250 46 370-6s230-66 310 18"/>
+            <path d="M-20 360c140-40 230 30 360 0s210-60 320-6"/><path d="M-20 410c140-40 240 36 370 4s200-56 310 0"/>
+          </g>
+          <g fill="none" stroke="#ffffff" stroke-linecap="round">
+            <path d="M-10 300C120 296 170 250 250 248s170 34 250 12 120-60 150-80" stroke-width="16"/>
+            <path d="M210 -10c10 90-6 170 40 258s40 170 20 240" stroke-width="12"/>
+            <path d="M380 -10c-10 80 30 120 20 200" stroke-width="9"/>
+            <path d="M460 490c-20-90 30-150 40-230" stroke-width="9"/>
+          </g>
+          <path d="M150 384C190 330 236 300 250 248S330 214 420 222 520 170 548 132" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M150 384C190 330 236 300 250 248" fill="none" stroke="#9cc0bd" stroke-width="6" stroke-linecap="round"/>
+          <path d="M250 248S330 214 420 222 520 170 548 132" fill="none" stroke="#062c30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <img class="pin pin-hospital" src="{% static 'images/teal-ocean/geo-health-pin-hospital-active.svg' %}" width="34" height="43" alt="">
+        <img class="pin pin-pickup" src="{% static 'images/teal-ocean/geo-health-pin-pickup.svg' %}" width="34" height="43" alt="">
+        <img class="pin pin-van" src="{% static 'images/teal-ocean/geo-health-ambulance-top.svg' %}" width="44" height="44" alt="">
+        <span class="map-label label-hospital">Moi County Referral, Voi</span>
+        <span class="route-distance">3.9 km by road</span>
+        <span class="map-chip"><span class="live-dot" aria-hidden="true"></span>Live GPS</span>
       </div>
-    </div>
+      <div class="preview-card">
+        <div class="preview-card-head">
+          <div>
+            <p class="preview-kicker">Ambulance request</p>
+            <p class="preview-title">Ambulance on the way</p>
+            <p class="preview-sub">Arrives around 10:32</p>
+          </div>
+          <p class="preview-eta"><strong>9</strong><span>min</span></p>
+        </div>
+        <div class="preview-progress" aria-hidden="true"><span></span></div>
+        <ol class="preview-steps">
+          <li class="done">Request received<span>10:19</span></li>
+          <li class="done">Dispatched<span>10:21</span></li>
+          <li class="current">Almost there<span>10:30</span></li>
+        </ol>
+      </div>
+    </figure>
   </div>
 </section>
 
-<section class="trust-strip" aria-label="Service principles">
-  <div class="container trust-inner">
-    <div class="trust-item"><img src="{% static 'images/teal-ocean/geo-health-icon-role-based-access.svg' %}" width="24" height="24" alt="">Role-based access</div>
-    <div class="trust-item"><img src="{% static 'images/teal-ocean/geo-health-icon-secure-location.svg' %}" width="24" height="24" alt="">Built for Taita Taveta</div>
-    <div class="trust-item"><img src="{% static 'images/teal-ocean/geo-health-icon-hospital.svg' %}" width="24" height="24" alt="">Connected clinical workflow</div>
+<section class="facts-strip" aria-label="What Geo Health does">
+  <div class="container facts-inner">
+    <p class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-6h6v6M12 8v4M10 10h4"/></svg><span><strong>{{ hospital_count }}</strong> participating {{ hospital_count|pluralize:'hospital,hospitals' }} in the county</span></p>
+    <p class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Reports go only to the hospital you choose</span></p>
+    <p class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><circle cx="18" cy="5" r="2"/></svg><span>Ambulances followed by road, live from the crew's phone</span></p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head"><span class="eyebrow">Choose your path</span><h2>One platform, two clear journeys</h2><p>Whether you are looking for care or working in a hospital, the next step should be easy to understand.</p></div>
+    <div class="section-head">
+      <h2>For people looking for care, and the teams giving it</h2>
+      <p>Community members find a hospital and reach its care team. Hospital staff review what arrives and record the next clinical step.</p>
+    </div>
     <div class="grid-2">
       <article class="card role-card">
         <div class="role-photo">{% include 'partials/photo.html' with name='community-phone' alt='Two young people reading health information on a phone' %}</div>
-        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
         <h3>For community members</h3>
-        <p>Find participating hospitals, share symptoms with a selected facility, or submit an ambulance request with your location.</p>
+        <p>Find a participating hospital, send symptoms to a hospital you choose, or request an ambulance with your pickup location.</p>
         <a class="btn btn-primary" href="{% url 'accounts:register-community-member' %}">Create a community account</a>
       </article>
       <article class="card role-card medic">
         <div class="role-photo">{% include 'partials/photo.html' with name='doctor-blood-pressure' alt='A clinician measuring a patient’s blood pressure' %}</div>
-        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5V4Z"/></svg></span>
-        <h3>For medical personnel</h3>
-        <p>Review reports assigned to your hospital, register treatment, manage lab requests, record results, and prescribe medication.</p>
+        <h3>For hospital staff</h3>
+        <p>Review reports sent to your hospital, dispatch ambulances, register treatment, request labs, record results and prescribe.</p>
         <a class="btn btn-outline" href="{% url 'accounts:register-medical-personell' %}">Register as medical personnel</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section section-tint">
   <div class="container">
-    <div class="section-head"><span class="eyebrow">Care close to home</span><h2>Real people, real care, closer than it feels</h2><p>From the family at the roadside to the clinician at the desk, Geo Health helps every step of the journey reach the right place.</p></div>
+    <div class="section-head">
+      <h2>Across the county, wherever you are</h2>
+      <p>A family by the roadside, a nurse at the desk, a crew on the way. Every request reaches a named hospital.</p>
+    </div>
     <div class="photo-mosaic">
-      <figure class="photo">{% include 'partials/photo.html' with name='mother-baby' alt='A mother, her daughter and a baby outside a clinic' %}<span class="photo-tag">Families</span><figcaption><strong>For every household</strong>Find the nearest participating hospital in a tap.</figcaption></figure>
-      <figure class="photo">{% include 'partials/photo.html' with name='young-doctor-desk' alt='A young doctor at a consultation desk' %}<span class="photo-tag">Care teams</span><figcaption><strong>Reports reach a real team</strong>Every submission goes to the hospital you choose.</figcaption></figure>
-      <figure class="photo">{% include 'partials/photo.html' with name='ambulance-paramedic' alt='An ambulance with a paramedic at the door' %}<span class="photo-tag is-coral">Ambulance</span><figcaption><strong>Help on the way</strong>Send patient details and pickup location.</figcaption></figure>
-      <figure class="photo wide">{% include 'partials/photo.html' with name='rural-road' w=1600 alt='A long rural road through bushland with livestock crossing' %}<figcaption><strong>Built for long distances</strong>Approximate distance to every facility, even far from town.</figcaption></figure>
+      <figure class="photo">{% include 'partials/photo.html' with name='mother-baby' alt='A mother, her daughter and a baby outside a clinic' %}<figcaption><strong>For every household</strong>Find the nearest participating hospital in one tap</figcaption></figure>
+      <figure class="photo">{% include 'partials/photo.html' with name='young-doctor-desk' alt='A young doctor at a consultation desk' %}<figcaption><strong>Read by a care team</strong>Each report goes to the hospital you pick</figcaption></figure>
+      <figure class="photo">{% include 'partials/photo.html' with name='ambulance-paramedic' alt='An ambulance with a paramedic at the door' %}<figcaption><strong>Help on the way</strong>Patient details and pickup location, sent ahead</figcaption></figure>
+      <figure class="photo wide">{% include 'partials/photo.html' with name='rural-road' w=1600 alt='A long rural road through bushland with livestock crossing' %}<figcaption><strong>Built for long distances</strong>Distance to every facility, measured by road</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section section-feature">
+<section class="section">
   <div class="container feature-split">
-    <img class="supporting-art" src="{% static 'images/teal-ocean/geo-health-community-report.svg' %}" width="800" height="600" loading="lazy" decoding="async" alt="">
+    <div class="report-preview" aria-label="Preview of a symptom report in My reports">
+      <article class="card report-card">
+        <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/></svg></span>
+        <div>
+          <div class="report-head"><h3>Symptom report · Wundanyi Health Centre</h3><span class="badge badge-amber">Under review</span></div>
+          <p class="report-meta">Sent Mon 30 Nov, 14:05 · location shared</p>
+          <p class="report-body">Fever and joint pain for three days</p>
+          <p class="report-note"><b>Note from the care team</b>Please come in for a malaria test tomorrow at 8:00</p>
+          <ol class="timeline" aria-label="Progress">
+            <li class="done">Received<small>30 Nov</small></li>
+            <li class="done current">Under review<small>30 Nov</small></li>
+            <li>Resolved</li>
+          </ol>
+        </div>
+      </article>
+    </div>
     <div>
-      <div class="section-head"><span class="eyebrow">Hospital-directed reporting</span><h2>Share what matters, with the right care team.</h2><p>Choose a participating hospital, describe the concern, and add location only when it is relevant. Authorized personnel review the report within their hospital workspace.</p></div>
+      <div class="section-head">
+        <h2>Your report reaches the hospital you choose</h2>
+        <p>Pick a participating hospital, describe the concern, and add your location only when it helps. Approved staff at that hospital review it and can send you a note.</p>
+      </div>
       <div class="info-list">
-        <div class="info-item"><span class="icon-box"><img src="{% static 'images/teal-ocean/geo-health-icon-symptom-report.svg' %}" width="20" height="20" alt=""></span><div><h3>A clear recipient</h3><p>Every report is linked to the hospital you select.</p></div></div>
-        <div class="info-item"><span class="icon-box"><img src="{% static 'images/teal-ocean/geo-health-icon-role-based-access.svg' %}" width="20" height="20" alt=""></span><div><h3>Authorized clinical review</h3><p>Clinical access requires an approved medical account.</p></div></div>
+        <div class="info-item"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M2 20h20M9 20v-6h6v6"/></svg></span><div><h3>One clear recipient</h3><p>Every report is linked to the hospital you select</p></div></div>
+        <div class="info-item"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg></span><div><h3>Reviewed by approved staff</h3><p>Clinical access needs an approved medical account</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="background:#fff;border-block:1px solid var(--line)">
+<section class="section section-tint">
   <div class="container">
-    <div class="section-head"><span class="eyebrow">Simple by design</span><h2>From concern to care in three steps</h2></div>
-    <div class="grid-3 steps">
-      <article class="card step"><span class="step-number">01</span><h3>Choose a hospital</h3><p>Browse participating facilities and select the hospital you want to contact.</p></article>
-      <article class="card step"><span class="step-number">02</span><h3>Share the details</h3><p>Describe symptoms or request an ambulance. Add your location when it is safe and relevant.</p></article>
-      <article class="card step"><span class="step-number">03</span><h3>Care team follows up</h3><p>Authorized hospital personnel can review the report and record the next clinical steps.</p></article>
-    </div>
+    <div class="section-head"><h2>How a request moves</h2></div>
+    <ol class="flow-steps">
+      <li><span class="flow-num">1</span><h3>Choose a hospital</h3><p>Browse participating facilities and pick the one that should hear from you.</p></li>
+      <li><span class="flow-num">2</span><h3>Share the details</h3><p>Describe symptoms or request an ambulance. Add your location when it is safe and relevant.</p></li>
+      <li><span class="flow-num">3</span><h3>The care team follows up</h3><p>Staff review it, dispatch an ambulance if needed, and you follow progress in My reports.</p></li>
+    </ol>
   </div>
 </section>
 
 <section class="section-sm">
   <div class="container">
     <div class="cta-panel">
-      <div><span class="eyebrow" style="color:var(--sky)">Ready to get started?</span><h2>Find a participating hospital</h2><p>Explore facilities in the county and choose where you want to share your concern.</p></div>
-      <a class="btn btn-light" href="{% url 'mainapp:hospital_list' %}">Open hospital directory</a>
+      <div><h2>Find a participating hospital</h2><p>See every facility in the county and choose where your concern should go.</p></div>
+      <a class="btn btn-light" href="{% url 'mainapp:hospital_list' %}">Open the hospital directory</a>
     </div>
   </div>
 </section>

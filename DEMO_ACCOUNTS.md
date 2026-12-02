@@ -3,12 +3,12 @@
 Local testing only. Create or refresh everything with:
 
 ```powershell
-$env:DJANGO_DEBUG = '1'; .venv\Scripts\python.exe manage.py seed_demo
+.venv\Scripts\python.exe manage.py seed_demo
 ```
 
 Add `--reset` to wipe and rebuild the demo rows. Re-running without `--reset` keeps the
 reports but **restarts the live ambulances**, so there is always one on the way to watch.
-The command refuses to run when `DJANGO_DEBUG` is off (set `GEOHEALTH_ALLOW_DEMO=1` to override).
+Settings load `.env` automatically. The command refuses to run when `DJANGO_DEBUG` is off (set `GEOHEALTH_ALLOW_DEMO=1` to override).
 
 **Password for every demo account:** `GeoHealthDemo#2026`
 (override with the `GEOHEALTH_DEMO_PASSWORD` environment variable before seeding)
@@ -47,7 +47,7 @@ The command refuses to run when `DJANGO_DEBUG` is off (set `GEOHEALTH_ALLOW_DEMO
 - **Simulate a drive without a phone:**
 
   ```powershell
-  $env:DJANGO_DEBUG = '1'; .venv\Scripts\python.exe manage.py simulate_ambulance --demo --speed-kmh 50
+  .venv\Scripts\python.exe manage.py simulate_ambulance --demo --speed-kmh 50
   ```
 
   It drives the newest dispatched demo ambulance along the road, posting a GPS fix every 4 seconds.

@@ -44,6 +44,6 @@
   hospital: "{% static 'images/teal-ocean/geo-health-pin-hospital-active.svg' %}"
 };</script>
 <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
-<script src="{% static 'js/map-style.js' %}"></script>
-<script src="{% static 'js/driver-mode.js' %}"></script>
+<script src="{% static 'js/map-style.js' %}?v={{ ASSET_V }}"></script>
+<script src="{% static 'js/driver-mode.js' %}?v={{ ASSET_V }}"></script>
 {% endblock %}
