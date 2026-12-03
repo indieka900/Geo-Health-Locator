@@ -9,7 +9,7 @@
   <script>(function(){try{var t=localStorage.getItem('gh-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <title>{% block title %}Clinical workspace{% endblock %} | Geo Health</title>
   <link rel="preload" href="{% static 'fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf' %}" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/geo-health.css' %}">
+  <link rel="stylesheet" href="{% static 'css/geo-health.css' %}?v={{ ASSET_V }}">
 </head>
 <body class="clinical-body">
   <a class="skip-link" href="#clinical-content">Skip to content</a>
@@ -42,7 +42,7 @@
       <main class="clinical-content" id="clinical-content">{% block content %}{% endblock %}</main>
     </div>
   </div>
-  <script src="{% static 'js/geo-health.js' %}" defer></script>
+  <script src="{% static 'js/geo-health.js' %}?v={{ ASSET_V }}" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

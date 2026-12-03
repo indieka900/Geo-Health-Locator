@@ -16,6 +16,7 @@ from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_de
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView
 
+from accounts.demo import demo_accounts
 from accounts.forms import MedicalPersonnelSignUpForm, UserSignUpForm
 from accounts.decorators import has_clinical_access
 from accounts.models import CommunityMember, MedicalPersonel
@@ -203,6 +204,7 @@ def Communitymemberlogin(request):
     return render(request, 'accounts/login.html', {
         'member': 'member',
         'next': request.GET.get('next', ''),
+        'demo_accounts': demo_accounts('community'),
     })
 
 
@@ -246,6 +248,7 @@ def Medicalpersonellogin(request):
     return render(request, 'accounts/login.html', {
         'medics': 'medics',
         'next': request.GET.get('next', ''),
+        'demo_accounts': demo_accounts('medical'),
     })
 
 

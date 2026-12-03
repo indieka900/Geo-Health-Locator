@@ -105,6 +105,6 @@ window.GH_PINS = {
   basemap: "{% static 'images/teal-ocean/geo-health-offline-basemap.svg' %}"
 };
 </script>
-{% if has_mappable_hospitals %}<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script><script src="{% static 'js/map-style.js' %}"></script>{% endif %}
-<script src="{% static 'js/hospital-finder.js' %}"></script>
+{% if has_mappable_hospitals %}<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script><script src="{% static 'js/map-style.js' %}?v={{ ASSET_V }}"></script>{% endif %}
+<script src="{% static 'js/hospital-finder.js' %}?v={{ ASSET_V }}"></script>
 {% endblock %}

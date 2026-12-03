@@ -206,6 +206,29 @@
     });
   }
 
+  // Demo accounts (DEBUG only): one click fills the sign-in form and submits it.
+  document.querySelectorAll('[data-demo-fill]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const form = document.querySelector('.auth-card form, main form');
+      if (!form) return;
+      const set = (name, value) => {
+        const input = form.querySelector('[name="' + name + '"]');
+        if (input) input.value = value || '';
+      };
+      set('email', button.dataset.email);
+      set('password', button.dataset.password);
+      set('kmdb_number', button.dataset.kmdb);
+      document.querySelectorAll('[data-demo-fill]').forEach((b) => {
+        b.disabled = true;
+        b.setAttribute('aria-pressed', String(b === button));
+      });
+      button.classList.add('is-loading');
+      const label = button.querySelector('[data-demo-label]');
+      if (label) label.textContent = 'Signing in\u2026';
+      if (form.requestSubmit) form.requestSubmit(); else form.submit();
+    });
+  });
+
   // Theme: explicit choice is remembered; otherwise follow the OS setting.
   const root = document.documentElement;
   const store = {
